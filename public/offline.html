@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>MotoMate — Tidak Ada Koneksi</title>
+<style>
+  :root { color-scheme: light; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, system-ui, sans-serif;
+    background: #FFFFFF;
+    color: #0A2018;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .card {
+    max-width: 360px;
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  .mark { width: 96px; height: 96px; }
+  h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+  p  { font-size: 14px; line-height: 1.6; color: #4b5e54; }
+  .note {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #6b7f75;
+    background: #F4F6F4;
+    border: 1px solid #E3E8E3;
+    border-radius: 14px;
+    padding: 10px 14px;
+  }
+  button {
+    margin-top: 6px;
+    border: 0;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 14px;
+    color: #0A2018;
+    background: #DFFF00;
+    padding: 12px 28px;
+    border-radius: 999px;
+    box-shadow: 0 2px 10px rgba(10, 32, 24, 0.14);
+    min-height: 44px;
+  }
+  button:active { transform: scale(0.96); }
+</style>
+</head>
+<body>
+  <main class="card">
+    <svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-label="Logo MotoMate" role="img">
+      <g fill="none" stroke="#DFFF00" stroke-width="8.4" stroke-linecap="round">
+        <path d="M 41.0 18.2 A 45 45 0 0 1 100.8 78.0"/>
+        <path d="M 79.0 99.8 A 45 45 0 0 1 19.2 40.0"/>
+      </g>
+      <g>
+        <path d="M 33 26.5 L 28 37" stroke="#123528" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+        <path d="M 87 26.5 L 92 37" stroke="#123528" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+        <ellipse cx="29" cy="21" rx="10.2" ry="7" fill="#123528" transform="rotate(-26 29 21)"/>
+        <ellipse cx="91" cy="21" rx="10.2" ry="7" fill="#123528" transform="rotate(26 91 21)"/>
+        <path d="M 22.5 36 C 37 43.5 50 46.5 60 46.5 C 70 46.5 83 43.5 97.5 36 C 93 45 83 50.5 72.5 52 C 66 53 54 53 47.5 52 C 37 50.5 27 45 22.5 36 Z" fill="#123528"/>
+        <path d="M 42 51.5 C 47 50.5 53.5 50.8 57 53.2 C 58.8 54.5 61.2 54.5 63 53.2 C 66.5 50.8 73 50.5 78 51.5 C 76.5 63 72 73.5 67.5 78 C 64.6 80.8 55.4 80.8 52.5 78 C 48 73.5 43.5 63 42 51.5 Z" fill="#123528"/>
+        <rect x="52" y="80.5" width="16" height="23" rx="8" fill="#123528"/>
+      </g>
+      <path d="M 51 59 L 60 68.5 L 69 59" fill="none" stroke="#DFFF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h1>MotoMate tidak bisa terhubung</h1>
+    <p>Koneksi internet tidak tersedia saat ini. Periksa sinyal atau Wi-Fi Anda, lalu coba lagi.</p>
+    <div class="note">Perjalanan yang sudah selesai tetap tersimpan di perangkat dan otomatis tersinkron begitu koneksi kembali.</div>
+    <button type="button" onclick="location.reload()">Coba Lagi</button>
+  </main>
+</body>
+</html>

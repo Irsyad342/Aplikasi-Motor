@@ -1,18 +1,38 @@
-/* MotoMate Service Worker — PWA agar bisa dipasang seperti aplikasi di HP */
-const VERSION = 'motomate-v2'
-const APP_SHELL = [
-  '/',
+/* MotoMate Service Worker — PWA untuk Chrome Android.
+ *
+ * Strategi:
+ *  - API (semua di bawah /api/): SELALU jaringan, tidak pernah di-cache —
+ *    data pribadi, sesi, dan autentikasi tidak pernah tersentuh cache publik.
+ *  - Aset statis (chunk Next.js ber-hash, ikon, font, manifest): cache-first —
+ *    file ber-hash aman disimpan jangka panjang.
+ *  - Navigasi halaman: network-first, fallback ke snapshot cache terakhir,
+ *    fallback terakhir ke /offline.html — tidak pernah layar kosong.
+ *  - Pembaruan: VERSION ditulis ulang otomatis setiap deploy Vercel
+ *    (scripts/generate-sw-version.mjs) → browser mendeteksi sw.js baru →
+ *    cache lama dibersihkan saat activate → pengguna memuat versi terbaru.
+ *
+ * Sesi pengguna aman: cookie httpOnly tidak tersentuh SW dan cache
+ * dibersihkan menyeluruh saat versi berganti.
+ */
+const VERSION = 'motomate-v3' // ← placeholder; diganti otomatis saat build/deploy
+const STATIC_CACHE = `${VERSION}-static`
+const PAGES_CACHE = `${VERSION}-pages`
+
+/* App shell minimum: fallback offline + manifest + ikon instalasi Light Mode */
+const PRECACHE = [
+  '/offline.html',
   '/manifest.webmanifest',
   '/images/app-icon-192.png',
   '/images/app-icon-512.png',
+  '/images/app-icon-maskable-192.png',
   '/images/app-icon-maskable-512.png',
 ]
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
-      .open(VERSION)
-      .then((cache) => cache.addAll(APP_SHELL))
+      .open(STATIC_CACHE)
+      .then((cache) => cache.addAll(PRECACHE))
       .then(() => self.skipWaiting())
   )
 })
@@ -21,7 +41,13 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((k) => !k.startsWith(VERSION))
+            .map((k) => caches.delete(k))
+        )
+      )
       .then(() => self.clients.claim())
   )
 })
@@ -32,19 +58,16 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url)
 
-  // API & Overpass: selalu network (data harus segar), tanpa cache fallback
+  // ---------- API: jaringan saja, tanpa cache apa pun ----------
   if (url.pathname.startsWith('/api/')) return
 
-  // Statis Next.js & gambar: cache-first
+  // ---------- Aset statis same-origin: cache-first ----------
   if (
     url.origin === self.location.origin &&
     (url.pathname.startsWith('/_next/static/') ||
       url.pathname.startsWith('/images/') ||
-      url.pathname.endsWith('.png') ||
-      url.pathname.endsWith('.jpg') ||
-      url.pathname.endsWith('.svg') ||
-      url.pathname.endsWith('.woff2') ||
-      url.pathname.endsWith('.webmanifest'))
+      url.pathname === '/manifest.webmanifest' ||
+      /\.(png|jpe?g|webp|svg|ico|woff2?)$/.test(url.pathname))
   ) {
     event.respondWith(
       caches.match(req).then(
@@ -52,7 +75,10 @@ self.addEventListener('fetch', (event) => {
           cached ||
           fetch(req).then((res) => {
             const copy = res.clone()
-            caches.open(VERSION).then((cache) => cache.put(req, copy)).catch(() => {})
+            caches
+              .open(STATIC_CACHE)
+              .then((cache) => cache.put(req, copy))
+              .catch(() => {})
             return res
           })
       )
@@ -60,16 +86,24 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
-  // Halaman (navigasi): network-first, fallback cache saat offline
+  // ---------- Navigasi halaman: network-first + fallback berlapis ----------
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req)
         .then((res) => {
           const copy = res.clone()
-          caches.open(VERSION).then((cache) => cache.put(req, copy)).catch(() => {})
+          caches
+            .open(PAGES_CACHE)
+            .then((cache) => cache.put(req, copy))
+            .catch(() => {})
           return res
         })
-        .catch(() => caches.match(req).then((c) => c || caches.match('/')))
+        .catch(() =>
+          caches
+            .match(req, { ignoreSearch: true })
+            .then((c) => c || caches.match('/'))
+            .then((c) => c || caches.match('/offline.html'))
+        )
     )
   }
 })

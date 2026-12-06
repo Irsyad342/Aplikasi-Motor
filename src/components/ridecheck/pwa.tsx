@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { Download, X } from 'lucide-react'
+import { toast } from 'sonner'
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>
@@ -17,9 +18,28 @@ export function ServiceWorkerRegister() {
     if (process.env.NODE_ENV === 'development') return
     if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return
     const register = () => {
-      navigator.serviceWorker.register('/sw.js').catch(() => {
-        /* SW gagal — aplikasi tetap jalan normal */
-      })
+      navigator.serviceWorker
+        .register('/sw.js')
+        .then((reg) => {
+          // Pembaruan per-deploy: sw.js baru terdeteksi Chrome pada navigasi.
+          // Bila versi baru selesai terpasang DI ATAS halaman yang sedang
+          // berjalan, beri tahu pengguna dengan jelas — tanpa reload paksa
+          // agar sesi dan halaman yang sedang aktif tidak rusak.
+          reg.addEventListener('updatefound', () => {
+            const incoming = reg.installing
+            if (!incoming) return
+            incoming.addEventListener('statechange', () => {
+              if (incoming.state === 'installed' && navigator.serviceWorker.controller) {
+                toast('Pembaruan MotoMate tersedia — tutup lalu buka lagi aplikasi untuk memuat versi terbaru', {
+                  duration: 10000,
+                })
+              }
+            })
+          })
+        })
+        .catch(() => {
+          /* SW gagal — aplikasi tetap jalan normal */
+        })
     }
     if (document.readyState === 'complete') register()
     else {

@@ -72,3 +72,7 @@ tool-results/
 /android/capacitor-cordova-android-plugins/
 /android/app/src/main/assets/capacitor.config.json
 /android/keystore.properties
+
+# APK debug lokal jangan masuk repo (media unduhan sementara)
+public/*.apk
+*.apk
