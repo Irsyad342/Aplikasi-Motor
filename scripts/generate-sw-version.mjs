@@ -4,8 +4,8 @@
  *
  * Kenapa: Service Worker hanya "melihat" pembaruan bila isi sw.js berubah.
  * Dengan VERSION unik per deploy (dari VERCEL_GIT_COMMIT_SHA + timestamp),
- * browser otomatis mendeteksi SW baru, cache lama dibersihkan saat activate,
- * dan pengguna PWA mendapatkan frontend terbaru tanpa instal ulang.
+ * browser otomatis mendeteksi SW baru, cache versi lama dibersihkan saat
+ * activate, dan pengguna PWA mendapatkan frontend terbaru tanpa instal ulang.
  *
  * Dipanggil oleh skrip `build` di package.json (berjalan di Vercel).
  * Tanpa env Vercel (build lokal), fallback ke timestamp — tetap unik.
