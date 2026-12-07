@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { createSession, hashPassword, isValidEmail } from '@/lib/auth'
+import { describeDbError } from '@/lib/db-diag'
 
 export const runtime = 'nodejs'
 
@@ -39,7 +40,12 @@ export async function POST(req: Request) {
     await createSession(user.id)
     return NextResponse.json({ user })
   } catch (e) {
-    console.error('register error', e)
-    return NextResponse.json({ error: 'Gagal membuat akun, coba lagi' }, { status: 500 })
+    // Diagnostik aman: kode/kategori Prisma dilaporkan tanpa kredensial.
+    const info = describeDbError(e)
+    console.error('register error', info.code, info.detail)
+    return NextResponse.json(
+      { error: 'Gagal membuat akun, coba lagi', dbCode: info.code, dbCategory: info.category },
+      { status: 500 }
+    )
   }
 }
