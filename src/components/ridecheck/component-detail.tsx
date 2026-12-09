@@ -57,7 +57,7 @@ function Segmented<T extends string>({
             aria-pressed={active}
             className={cn(
               'flex-1 rounded-full py-2 text-sm transition-all',
-              active ? 'bg-lime font-bold text-on-lime shadow-sm' : 'font-semibold text-muted-foreground'
+              active ? 'bg-primary font-bold text-white shadow-sm' : 'font-semibold text-muted-foreground'
             )}
           >
             {o.label}
@@ -196,7 +196,7 @@ export function ComponentDetail({
                         setKmInput(String(v))
                         if (v !== component.intervalKm) void onPatch({ intervalKm: v })
                       }}
-                      className="w-24 rounded-full bg-muted px-2 py-2 text-center text-lg font-bold text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="w-24 rounded-full bg-muted px-2 py-2 text-center text-lg font-bold text-foreground outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                       aria-label="Interval servis dalam km"
                     />
                     <span className="text-base font-semibold text-muted-foreground">km</span>
@@ -269,7 +269,7 @@ export function ComponentDetail({
                         const days = months * 30
                         if (days !== component.intervalDays) void onPatch({ intervalDays: days })
                       }}
-                      className="w-20 rounded-full bg-muted px-2 py-2 text-center text-lg font-bold text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="w-20 rounded-full bg-muted px-2 py-2 text-center text-lg font-bold text-foreground outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                       aria-label="Interval waktu dalam bulan"
                     />
                     <span className="text-base font-semibold text-muted-foreground">bln</span>
@@ -337,7 +337,7 @@ export function ComponentDetail({
                       ? 'bg-danger/10'
                       : status === 'segera'
                         ? 'bg-warn/15'
-                        : 'bg-lime'
+                        : 'bg-ok/15'
                   )}
                 >
                   <span className="text-sm font-semibold text-muted-foreground">Status komponen</span>
@@ -348,7 +348,7 @@ export function ComponentDetail({
                         ? 'text-danger'
                         : status === 'segera'
                           ? 'text-warn'
-                          : 'text-on-lime'
+                          : 'text-ok'
                     )}
                   >
                     {statusLabel(status)}
@@ -359,7 +359,7 @@ export function ComponentDetail({
               <button
                 type="button"
                 onClick={onOpenService}
-                className="press flex w-full items-center justify-center gap-2 rounded-full border border-border/60 bg-hero py-4 text-[15px] font-bold text-hero-foreground shadow-lg shadow-black/10 active:scale-[0.98]"
+                className="btn-primary-shadow press flex w-full items-center justify-center gap-2 rounded-full bg-primary py-4 text-[15px] font-bold text-white active:scale-[0.98]"
               >
                 <Wrench size={18} />
                 Catat Penggantian / Servis
@@ -397,7 +397,7 @@ export function ComponentDetail({
                     key={r.id}
                     className="flex items-center gap-3 rounded-[26px] border border-border/70 bg-card p-4 shadow-sm"
                   >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-lime/25 text-on-lime dark:text-lime">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                       <ComponentIcon icon={component.icon} size={18} />
                     </div>
                     <div className="min-w-0 flex-1">

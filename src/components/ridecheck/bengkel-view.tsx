@@ -278,7 +278,7 @@ export function BengkelView({ onBack }: { onBack?: () => void }) {
               }}
               className={cn(
                 'flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-semibold',
-                !activeCity ? 'bg-lime/15 text-foreground' : 'text-foreground active:bg-muted/60'
+                !activeCity ? 'bg-primary/10 text-primary' : 'text-foreground active:bg-muted/60'
               )}
             >
               Terdekat dari lokasiku
@@ -298,7 +298,7 @@ export function BengkelView({ onBack }: { onBack?: () => void }) {
                 }}
                 className={cn(
                   'flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-semibold',
-                  activeCity === c.city ? 'bg-lime/15 text-foreground' : 'text-foreground active:bg-muted/60'
+                  activeCity === c.city ? 'bg-primary/10 text-primary' : 'text-foreground active:bg-muted/60'
                 )}
               >
                 {c.city}
@@ -342,7 +342,7 @@ export function BengkelView({ onBack }: { onBack?: () => void }) {
             className={cn(
               'flex h-9 items-center rounded-full px-3.5 text-xs font-bold transition-colors',
               filter === f.value
-                ? 'bg-ink text-background'
+                ? 'bg-primary text-white'
                 : 'bg-card text-muted-foreground shadow-sm'
             )}
           >
@@ -363,7 +363,7 @@ export function BengkelView({ onBack }: { onBack?: () => void }) {
                 className={cn(
                   'flex h-8 items-center justify-center rounded-full text-[11px] font-bold transition-all',
                   radiusKm === r
-                    ? 'bg-lime text-on-lime'
+                    ? 'bg-primary text-white'
                     : 'bg-card text-muted-foreground shadow-sm'
                 )}
               >
@@ -509,7 +509,7 @@ function BengkelCard({
         <span
           className={cn(
             'flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl',
-            b.type === 'resmi' ? 'bg-lime/15' : 'bg-muted'
+            b.type === 'resmi' ? 'bg-primary/10' : 'bg-muted'
           )}
         >
           {b.type === 'resmi' ? (
@@ -524,7 +524,7 @@ function BengkelCard({
             <span
               className={cn(
                 'shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold',
-                b.type === 'resmi' ? 'bg-lime/15 text-foreground' : 'bg-muted text-muted-foreground'
+                b.type === 'resmi' ? 'bg-primary/10 text-primary' : 'bg-muted text-muted-foreground'
               )}
             >
               {b.type === 'resmi' ? 'Resmi' : 'Umum'}
@@ -576,7 +576,7 @@ function BengkelCard({
             href={gmapsDirectionUrl(b, refPoint)}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-1 rounded-full bg-lime px-3.5 py-1.5 text-xs font-bold text-on-lime active:scale-95"
+            className="btn-primary-shadow flex items-center gap-1 rounded-full bg-primary px-3.5 py-1.5 text-xs font-bold text-white active:scale-95"
           >
             <Navigation size={13} />
             Rute
