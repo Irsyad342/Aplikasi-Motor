@@ -362,6 +362,13 @@ export default function Home() {
     [user, vehicleId, loadState, refreshPendingCount]
   )
 
+  const syncPendingTripsRef = useRef(syncPendingTrips)
+  // Cermin terbaru — dipakai oleh effect hidrasi agar effect tidak ikut berjalan
+  // ulang setiap vehicleId berubah (pemilihan kendaraan pengguna tetap terjaga).
+  useEffect(() => {
+    syncPendingTripsRef.current = syncPendingTrips
+  }, [syncPendingTrips])
+
   useEffect(() => {
     if (!user) return
     // Hidrasi instan dari cache perangkat — tampilan langsung terbuka tanpa loading
@@ -378,7 +385,7 @@ export default function Home() {
     loadState()
       .then(() => {
         // Ada perjalanan tertunda dari sesi offline sebelumnya? Kirim sekarang.
-        if (pendingSyncRef.current > 0) void syncPendingTrips()
+        if (pendingSyncRef.current > 0) void syncPendingTripsRef.current()
       })
       .catch((e) => {
         if (!hydratedRef.current) {
@@ -387,7 +394,9 @@ export default function Home() {
           toast.error(msg)
         }
       })
-  }, [user, loadState, refreshPendingCount, syncPendingTrips])
+    // Dependensi sengaja hanya user/loadState/refreshPendingCount — hidrasi cukup
+    // sekali per sesi login; sinkronisasi berkala ditangani effect terpisah.
+  }, [user, loadState, refreshPendingCount])
 
   // Sinkron ulang otomatis: koneksi kembali, halaman terlihat lagi, dan berkala
   useEffect(() => {
@@ -1469,7 +1478,7 @@ export default function Home() {
     return (
       <div className="flex min-h-dvh justify-center bg-background">
         <div className="flex h-dvh w-full max-w-[520px] flex-col items-center justify-center gap-3">
-          <span className="h-10 w-10 animate-spin rounded-full border-4 border-lime border-t-transparent" />
+          <span className="h-10 w-10 animate-spin rounded-full border-4 border-primary border-t-transparent" />
         </div>
       </div>
     )
@@ -1487,7 +1496,7 @@ export default function Home() {
           <p className="mt-4 text-base font-extrabold text-foreground">Gagal memuat data</p>
           <p className="mt-1 text-sm text-muted-foreground">Periksa koneksi internet kamu lalu coba lagi.</p>
           <Btn
-            variant="lime"
+            variant="dark"
             className="mt-5"
             onClick={() => {
               setLoadError(null)
@@ -1509,7 +1518,7 @@ export default function Home() {
     return (
       <div className="flex min-h-dvh justify-center bg-background">
         <div className="flex h-dvh w-full max-w-[520px] flex-col items-center justify-center gap-3">
-          <span className="h-10 w-10 animate-spin rounded-full border-4 border-lime border-t-transparent" />
+          <span className="h-10 w-10 animate-spin rounded-full border-4 border-primary border-t-transparent" />
           <p className="text-sm font-bold text-muted-foreground">Memuat MotoMate…</p>
         </div>
       </div>
@@ -1531,7 +1540,7 @@ export default function Home() {
       <div className="relative flex w-full max-w-[520px] flex-col">
         {/* ---------- Header ---------- */}
         {!subPage && (
-        <header className="sticky top-0 z-30 bg-background/90 px-5 pb-3 pt-5 backdrop-blur-md">
+        <header className="glass sticky top-0 z-30 border-b border-border/40 px-5 pb-3 pt-5">
           <div className="flex items-center justify-between gap-3">
             <button
               type="button"
@@ -1539,8 +1548,8 @@ export default function Home() {
               className="press flex min-w-0 items-center gap-2 rounded-full py-1 pl-1 pr-3 text-left"
               aria-label="Ganti kendaraan"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-lime">
-                <Bike size={20} className="text-on-lime" />
+              <span className="hero-gradient flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white shadow-[0_6px_16px_-6px_rgba(11,44,177,0.5)]">
+                <Bike size={20} />
               </span>
               <span className="min-w-0">
                 <span className="block truncate text-[14px] font-extrabold leading-tight text-foreground">
@@ -1592,6 +1601,7 @@ export default function Home() {
                   onQuickAction={onQuickAction}
                   onOpenBengkel={() => setView('bengkel')}
                   onOpenDetail={setOpenDetailId}
+                  onOpenVehicle={() => setView('vehicle')}
                 />
               )}
 
@@ -1748,14 +1758,27 @@ export default function Home() {
               >
                 <Unlink size={19} />
               </IconBtn>
-              <Btn variant="lime" className="flex-1" onClick={markSelectedGanti}>
+              <Btn variant="dark" className="flex-1" onClick={markSelectedGanti}>
                 <Wrench size={16} /> Tandai Diganti ({selectedIds.size})
               </Btn>
             </div>
           </div>
         )}
 
-        <BottomNav view={view} onChange={setView} />
+        {/* Navigasi utama 5 tab — 'settings' membuka panel Profil (slide-over),
+            tab lain mengganti view seperti biasa */}
+        <BottomNav
+          view={view}
+          active={settingsOpen ? 'settings' : view}
+          onChange={(v) => {
+            if (v === 'settings') setSettingsOpen((o) => !o)
+            else {
+              // Tutup panel Profil bila terbuka agar tab lain langsung terlihat
+              setSettingsOpen(false)
+              setView(v)
+            }
+          }}
+        />
 
         <ServiceWorkerRegister />
         <InstallPrompt />
@@ -1960,6 +1983,10 @@ export default function Home() {
                   setSettingsOpen(false)
                   setView('history')
                 }}
+                onOpenVehicle={() => {
+                  setSettingsOpen(false)
+                  setView('vehicle')
+                }}
                 onRenameUser={renameUser}
               />
             </motion.div>
@@ -2027,7 +2054,7 @@ function GpsHelpSheet({
           <ol className="space-y-3">
             {steps.map((s, i) => (
               <li key={i} className="flex items-start gap-3">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-lime text-[11px] font-extrabold text-on-lime">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-[11px] font-extrabold text-white">
                   {i + 1}
                 </span>
                 <span className="text-[13px] leading-snug text-foreground">{s}</span>
@@ -2037,7 +2064,7 @@ function GpsHelpSheet({
         )}
 
         {!unsupported && (
-          <Btn variant="lime" full onClick={onRetry}>
+          <Btn variant="dark" full onClick={onRetry}>
             Coba Lagi &amp; Mulai Rekam
           </Btn>
         )}
@@ -2071,7 +2098,7 @@ function VehicleSwitcherSheet({
           <Card
             key={v.id}
             onClick={() => onSwitch(v.id)}
-            className={v.id === currentId ? 'border-lime bg-lime/10' : ''}
+            className={v.id === currentId ? 'border-primary bg-primary/10' : ''}
           >
             <div className="flex items-center justify-between">
               <div>
@@ -2108,7 +2135,7 @@ function NotificationsSheet({
     <Sheet open={open} onClose={onClose} title="Notifikasi">
       {due.length === 0 ? (
         <div className="flex flex-col items-center gap-2 py-10 text-center">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-lime text-on-lime">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
             <Bell size={22} />
           </span>
           <p className="text-sm font-extrabold">Tidak ada notifikasi</p>
@@ -2203,7 +2230,7 @@ function VehicleFormSheet({
         <Field label="Odometer (km)">
           <input className={inputCls} inputMode="numeric" value={odometer} onChange={(e) => setOdometer(e.target.value.replace(/[^\d]/g, ''))} placeholder="0" />
         </Field>
-        <Btn variant="lime" full onClick={submit} disabled={saving}>
+        <Btn variant="dark" full onClick={submit} disabled={saving}>
           {saving ? 'Menyimpan…' : 'Simpan'}
         </Btn>
         {vehicle && onDelete && (
@@ -2264,7 +2291,7 @@ function OdometerSheet({
             placeholder="0"
           />
         </Field>
-        <Btn variant="lime" full onClick={submit} disabled={saving}>
+        <Btn variant="dark" full onClick={submit} disabled={saving}>
           {saving ? 'Menyimpan…' : 'Simpan Odometer'}
         </Btn>
       </div>
@@ -2353,7 +2380,7 @@ function ServiceSheet({
               type="button"
               onClick={() => setType(t)}
               className={`press min-h-11 rounded-2xl border text-sm font-bold ${
-                type === t ? 'border-lime bg-lime text-on-lime' : 'border-input bg-card text-muted-foreground'
+                type === t ? 'border-primary bg-primary text-white' : 'border-input bg-card text-muted-foreground'
               }`}
             >
               {t === 'ganti' ? 'Ganti Komponen' : 'Servis / Tune Up'}
@@ -2375,7 +2402,7 @@ function ServiceSheet({
         <Field label="Catatan" hint="Opsional">
           <textarea className={`${inputCls} min-h-20 py-3`} value={note} onChange={(e) => setNote(e.target.value)} placeholder="cth. Oli 0.8L, filter baru" />
         </Field>
-        <Btn variant="lime" full onClick={submit} disabled={saving || components.length === 0}>
+        <Btn variant="dark" full onClick={submit} disabled={saving || components.length === 0}>
           {saving ? 'Menyimpan…' : 'Simpan Catatan Servis'}
         </Btn>
       </div>
@@ -2479,7 +2506,7 @@ function InstallSheet({
           )}
         </div>
 
-        <Btn variant="lime" full onClick={submit} disabled={saving || overOdo}>
+        <Btn variant="dark" full onClick={submit} disabled={saving || overOdo}>
           {saving ? 'Memasang…' : `Pasang ${component.name}`}
         </Btn>
       </div>
@@ -2535,7 +2562,7 @@ function ManualTripSheet({
         <Field label="Catatan" hint="Opsional, cth. Pulang kampung">
           <input className={inputCls} value={note} onChange={(e) => setNote(e.target.value)} />
         </Field>
-        <Btn variant="lime" full onClick={submit} disabled={saving}>
+        <Btn variant="dark" full onClick={submit} disabled={saving}>
           {saving ? 'Menyimpan…' : 'Simpan Perjalanan'}
         </Btn>
       </div>
@@ -2633,7 +2660,7 @@ function ExpenseSheet({
                 onClick={() => setCategory(c.key)}
                 className={`press inline-flex min-h-11 items-center justify-center gap-1.5 rounded-2xl border text-sm font-bold ${
                   category === c.key
-                    ? 'border-lime bg-lime text-on-lime'
+                    ? 'border-primary bg-primary text-white'
                     : 'border-input bg-card text-muted-foreground'
                 }`}
               >
@@ -2656,7 +2683,7 @@ function ExpenseSheet({
                       onClick={() => setLiters(String(n))}
                       className={`press flex min-h-11 items-center justify-center rounded-2xl border text-sm font-bold ${
                         active
-                          ? 'border-lime bg-lime text-on-lime'
+                          ? 'border-primary bg-primary text-white'
                           : 'border-input bg-card text-muted-foreground'
                       }`}
                     >
@@ -2717,7 +2744,7 @@ function ExpenseSheet({
         <Field label="Catatan" hint="Opsional">
           <input className={inputCls} value={note} onChange={(e) => setNote(e.target.value)} placeholder={category === 'bensin' ? 'cth. Pertalite di Pertamina' : 'cth. Ganti kampas rem'} />
         </Field>
-        <Btn variant="lime" full onClick={submit} disabled={saving}>
+        <Btn variant="dark" full onClick={submit} disabled={saving}>
           {saving ? 'Menyimpan…' : 'Simpan Pengeluaran'}
         </Btn>
       </div>
