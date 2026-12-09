@@ -18,7 +18,7 @@ import { LogoMark } from '@/components/rc/brand'
 import { cn } from '@/lib/utils'
 
 const inputCls =
-  'min-h-12 w-full rounded-2xl border border-input bg-card px-4 text-[15px] font-semibold text-foreground placeholder:font-medium placeholder:text-muted-foreground/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-50'
+  'min-h-12 w-full rounded-2xl border border-input bg-card px-4 text-[15px] font-semibold text-foreground placeholder:font-medium placeholder:text-muted-foreground/60 focus-visible:outline-none focus-visible:border-primary/50 focus-visible:ring-2 focus-visible:ring-primary/25 disabled:opacity-50'
 
 const FEATURES = [
   {
@@ -83,15 +83,24 @@ export function WelcomeView({
   }
 
   return (
-    <div className="flex min-h-dvh justify-center bg-background px-4 pb-10 pt-8 sm:items-center sm:pb-4 sm:pt-4">
+    <div className="relative flex min-h-dvh justify-center overflow-hidden bg-background px-4 pb-10 pt-8 sm:items-center sm:pb-4 sm:pt-4">
+      {/* Dekorasi latar: cahaya biru lembut di sudut */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-32 -top-40 h-[420px] w-[420px] rounded-full bg-primary/10 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-44 -right-32 h-[460px] w-[460px] rounded-full bg-sky/15 blur-3xl"
+      />
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        className="w-full max-w-[420px]"
+        className="relative z-10 w-full max-w-[420px]"
       >
         {/* Perkenalan */}
-        <div className="rounded-[32px] border border-border/60 bg-card p-6 shadow-[0_10px_40px_rgba(16,17,16,0.06)] sm:p-7">
+        <div className="glass rounded-[32px] border border-border/60 p-6 shadow-[0_20px_60px_-24px_rgba(6,19,38,0.35)] sm:p-7">
           <motion.span
             className="inline-flex"
             initial={{ rotate: -8, scale: 0.9 }}
@@ -122,7 +131,7 @@ export function WelcomeView({
                   transition={{ delay: 0.1 + i * 0.08, duration: 0.3 }}
                   className="flex items-start gap-3"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     <Icon size={17} />
                   </span>
                   <div className="min-w-0">
@@ -138,7 +147,7 @@ export function WelcomeView({
         {/* Form kendaraan pertama */}
         <form
           onSubmit={submit}
-          className="mt-4 rounded-[28px] border border-border/60 bg-card p-6"
+          className="glass mt-4 rounded-[28px] border border-border/60 p-6"
           noValidate
         >
           <div className="flex items-center gap-2">
@@ -171,7 +180,7 @@ export function WelcomeView({
                   className={cn(
                     'press min-h-12 rounded-2xl border text-sm font-bold transition-colors',
                     type === t.value
-                      ? 'border-lime bg-lime text-on-lime'
+                      ? 'border-primary bg-primary text-white'
                       : 'border-input bg-card text-muted-foreground'
                   )}
                 >
@@ -210,7 +219,7 @@ export function WelcomeView({
           <button
             type="submit"
             disabled={saving}
-            className="press mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-lime text-[15px] font-extrabold text-on-lime transition-[filter] hover:brightness-105 disabled:opacity-60"
+            className="btn-primary-shadow press mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary text-[15px] font-extrabold text-primary-foreground transition-[filter] hover:brightness-110 disabled:opacity-60"
           >
             {saving && <Loader2 size={17} className="animate-spin" />}
             {saving ? 'Menyiapkan…' : 'Mulai Pakai MotoMate'}

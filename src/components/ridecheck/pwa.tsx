@@ -84,7 +84,7 @@ export function InstallPrompt() {
   if (hidden || !deferred) return null
 
   return (
-    <div className="fixed inset-x-4 bottom-24 z-[45] mx-auto flex max-w-[488px] items-center gap-2.5 rounded-2xl border border-border/60 bg-hero p-3 text-hero-foreground shadow-xl">
+    <div className="hero-gradient fixed inset-x-4 bottom-24 z-[45] mx-auto flex max-w-[488px] items-center gap-2.5 rounded-2xl border border-white/15 p-3 text-white shadow-[0_18px_50px_-16px_rgba(11,44,177,0.6)]">
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-lime text-on-lime">
         <Download size={17} />
       </span>
@@ -99,7 +99,7 @@ export function InstallPrompt() {
           setDeferred(null)
           setHidden(true)
         }}
-        className="shrink-0 rounded-full bg-lime px-3.5 py-2 text-xs font-bold text-on-lime active:scale-95"
+        className="shrink-0 rounded-full bg-white px-3.5 py-2 text-xs font-bold text-[#0B1E3A] active:scale-95"
       >
         Instal
       </button>
