@@ -253,7 +253,7 @@ export function LiveTripMap({
           <button
             type="button"
             onClick={recenter}
-            className="press flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-2 text-xs font-bold text-background shadow-lg"
+            className="btn-primary-shadow press flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-2 text-xs font-bold text-white shadow-lg"
           >
             <Navigation size={13} className="text-lime" />
             Ikuti Posisi Motor

@@ -1,9 +1,10 @@
 'use client'
 
 /**
- * MotoMate UI Kit — design tokens "Neon Lime"
+ * MotoMate UI Kit — design tokens "Modern Blue Experience"
  * Kartu rounded-3xl (24-28px), pill status, tombol bulat, angka statistik besar,
- * grafik minimalis beraksen lime. Semua warna lewat token tema (light/dark).
+ * grafik minimalis beraksen electric blue. Semua warna lewat token tema (light/dark).
+ * Glassmorphism tipis untuk permukaan mengambang; aksen merek lime hanya sebagai sorotan.
  */
 
 import { type ReactNode, type ButtonHTMLAttributes, useEffect, useMemo } from 'react'
@@ -47,7 +48,7 @@ export function Card({
     <Tag
       onClick={onClick}
       className={cn(
-        'rounded-[26px] border border-border/70 bg-card text-card-foreground shadow-[0_1px_2px_rgba(16,17,16,0.04)]',
+        'rounded-[26px] border border-border/60 bg-card text-card-foreground shadow-[0_1px_2px_rgba(6,19,38,0.05),0_10px_30px_-18px_rgba(6,19,38,0.18)] dark:shadow-[0_1px_2px_rgba(0,0,0,0.3),0_14px_36px_-20px_rgba(0,0,0,0.5)]',
         onClick && 'press w-full text-left transition-colors hover:border-foreground/20',
         padded && 'p-5',
         className
@@ -85,7 +86,7 @@ export function SectionTitle({
 
 // ---------- Pill status ----------
 
-type PillTone = 'lime' | 'amber' | 'red' | 'gray' | 'dark' | 'outline'
+type PillTone = 'lime' | 'amber' | 'red' | 'gray' | 'dark' | 'outline' | 'blue'
 
 export function Pill({
   children,
@@ -103,6 +104,7 @@ export function Pill({
     gray: 'bg-muted text-muted-foreground',
     dark: 'bg-ink text-background',
     outline: 'border border-border bg-transparent text-muted-foreground',
+    blue: 'bg-primary/10 text-primary',
   }
   return (
     <span
@@ -131,7 +133,7 @@ interface BtnProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 export function Btn({ variant = 'dark', size = 'md', full, className, children, ...rest }: BtnProps) {
   const variants = {
-    dark: 'bg-primary text-primary-foreground hover:opacity-90',
+    dark: 'btn-primary-shadow bg-primary text-primary-foreground hover:brightness-110',
     lime: 'bg-lime text-on-lime hover:brightness-105',
     outline: 'border border-border bg-card text-foreground hover:bg-muted',
     ghost: 'bg-transparent text-muted-foreground hover:text-foreground',
@@ -167,8 +169,8 @@ export function IconBtn({
   className?: string
 }) {
   const tones = {
-    card: 'bg-card text-foreground border border-border/70 shadow-sm',
-    dark: 'bg-ink text-background',
+    card: 'glass border border-border/60 text-foreground shadow-sm',
+    dark: 'btn-primary-shadow bg-primary text-primary-foreground',
     lime: 'bg-lime text-on-lime',
     ghost: 'text-muted-foreground hover:text-foreground',
   }
@@ -208,17 +210,18 @@ export function StatCard({
     <Card className={cn('flex flex-col gap-2', className)}>
       {icon && <div className="text-muted-foreground">{icon}</div>}
       <div>
-        <div className="stat-num text-[26px] leading-none text-foreground">
+        <div className="stat-num text-[28px] leading-none text-foreground">
           {value}
           {unit && <span className="ml-1 text-sm font-bold text-muted-foreground">{unit}</span>}
         </div>
-        <div className="mt-1.5 text-[12px] font-semibold text-muted-foreground">{label}</div>
+        <div className="mt-2 text-[12px] font-semibold text-muted-foreground">{label}</div>
       </div>
     </Card>
   )
 }
 
-/** Tile highlight kecil di dalam kartu hero — info ringkas yang membantu user. */
+/** Tile highlight kecil di dalam kartu hero — info ringkas yang membantu user.
+ *  tone="glass" dipakai di atas kartu hero gradien biru (teks putih, kaca tipis). */
 export function HighlightTile({
   label,
   value,
@@ -226,6 +229,7 @@ export function HighlightTile({
   dot,
   onClick,
   className,
+  tone = 'default',
 }: {
   label: string
   value: ReactNode
@@ -234,7 +238,9 @@ export function HighlightTile({
   dot?: 'lime' | 'amber' | 'red' | null
   onClick?: () => void
   className?: string
+  tone?: 'default' | 'glass'
 }) {
+  const glass = tone === 'glass'
   const dotCls =
     dot === 'red' ? 'bg-danger' : dot === 'amber' ? 'bg-warn' : dot === 'lime' ? 'bg-lime' : null
   const Tag = (onClick ? 'button' : 'div') as 'button'
@@ -242,21 +248,45 @@ export function HighlightTile({
     <Tag
       {...(onClick ? { type: 'button' as const, onClick } : {})}
       className={cn(
-        'min-w-0 rounded-[18px] bg-muted/70 px-3 py-2.5 text-left',
-        onClick && 'press transition-colors hover:bg-muted',
+        'min-w-0 rounded-[18px] px-3 py-2.5 text-left',
+        glass
+          ? 'glass-on-hero'
+          : 'bg-muted/70',
+        onClick && 'press transition-colors',
+        !glass && onClick && 'hover:bg-muted',
+        glass && onClick && 'hover:bg-white/15',
         className
       )}
     >
       <span className="flex items-center gap-1.5">
         {dotCls && <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', dotCls)} />}
-        <span className="truncate text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
+        <span
+          className={cn(
+            'truncate text-[10px] font-bold uppercase tracking-wide',
+            glass ? 'text-white/60' : 'text-muted-foreground'
+          )}
+        >
           {label}
         </span>
       </span>
-      <span className="mt-1 block truncate text-[13px] font-extrabold leading-tight text-foreground">
+      <span
+        className={cn(
+          'mt-1 block truncate text-[13px] font-extrabold leading-tight',
+          glass ? 'text-white' : 'text-foreground'
+        )}
+      >
         {value}
       </span>
-      {sub && <span className="mt-0.5 block truncate text-[11px] text-muted-foreground">{sub}</span>}
+      {sub && (
+        <span
+          className={cn(
+            'mt-0.5 block truncate text-[11px]',
+            glass ? 'text-white/60' : 'text-muted-foreground'
+          )}
+        >
+          {sub}
+        </span>
+      )}
     </Tag>
   )
 }
@@ -334,7 +364,7 @@ export function Field({
 }
 
 export const inputCls =
-  'min-h-11 w-full rounded-2xl border border-input bg-card px-4 text-base font-semibold text-foreground placeholder:font-medium placeholder:text-muted-foreground/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-50'
+  'min-h-11 w-full rounded-2xl border border-input bg-card px-4 text-base font-semibold text-foreground placeholder:font-medium placeholder:text-muted-foreground/60 focus-visible:outline-none focus-visible:border-primary/50 focus-visible:ring-2 focus-visible:ring-primary/25 disabled:opacity-50'
 
 export const selectCls = cn(inputCls, 'appearance-none pr-10')
 
@@ -518,11 +548,12 @@ export function Sheet({
         animate={{ y: 0, opacity: 1 }}
         transition={{ type: 'spring', damping: 30, stiffness: 320 }}
         className={cn(
-          'relative z-10 flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-[28px] bg-card pb-safe sm:rounded-[28px]',
+          'relative z-10 flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-[28px] border border-border/50 bg-card pb-safe shadow-[0_-12px_48px_-12px_rgba(6,19,38,0.35)] sm:rounded-[28px]',
           maxWidth
         )}
       >
-        <div className="flex items-center justify-between px-5 pb-2 pt-5">
+        <div aria-hidden="true" className="mx-auto mt-3 h-1 w-10 shrink-0 rounded-full bg-muted-foreground/25 sm:hidden" />
+        <div className="flex items-center justify-between px-5 pb-2 pt-3 sm:pt-5">
           <h3 className="text-lg font-extrabold tracking-tight text-foreground">{title}</h3>
           <IconBtn label="Tutup" tone="ghost" onClick={onClose}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
@@ -610,7 +641,7 @@ export function ConfirmSheet({
             Batal
           </Btn>
           <Btn
-            variant={danger ? 'danger' : 'lime'}
+            variant={danger ? 'danger' : 'dark'}
             full
             onClick={() => {
               onClose()
