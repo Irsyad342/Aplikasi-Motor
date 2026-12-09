@@ -224,8 +224,9 @@ export function RideView(props: RideViewProps) {
     })
   }, [trips, mounted])
 
-  // ---------- Gaya tombol outline di atas kartu ink ----------
-  const outlineOnHero = 'border-white/20 bg-transparent text-hero-foreground hover:bg-white/10'
+  // ---------- Gaya tombol outline di atas kartu hero gradien ----------
+  const outlineOnHero =
+    'border-white/25 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20'
 
   return (
     <div className="space-y-6">
@@ -247,7 +248,7 @@ export function RideView(props: RideViewProps) {
               </div>
             </div>
             <div className="mt-4 flex gap-2">
-              <Btn variant="lime" full onClick={onResumeNativeOrphan}>
+              <Btn variant="dark" full onClick={onResumeNativeOrphan}>
                 <Play size={15} /> Lanjutkan
               </Btn>
               <Btn variant="danger" full onClick={onDiscardNativeOrphan}>
@@ -277,7 +278,7 @@ export function RideView(props: RideViewProps) {
               </div>
             </div>
             <div className="mt-4 flex gap-2">
-              <Btn variant="lime" full onClick={onResumeSaved}>
+              <Btn variant="dark" full onClick={onResumeSaved}>
                 <Play size={15} /> Lanjutkan
               </Btn>
               <Btn variant="danger" full onClick={onDiscardSaved}>
@@ -312,192 +313,202 @@ export function RideView(props: RideViewProps) {
       {/* ---------- 1. Hero rekam perjalanan ---------- */}
       <Section>
         {tracking === null ? (
-          <Card className="rounded-[28px] bg-hero text-hero-foreground">
-            <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-hero-foreground/50">
-              <Bike size={13} className="shrink-0" />
-              <span className="truncate">
-                {vehicle.name}
-                {vehicle.plate ? ` · ${vehicle.plate}` : ''}
-              </span>
-            </div>
-            <h2 className="mt-2 text-xl font-extrabold tracking-tight">Rekam Perjalanan</h2>
-            <p className="mt-1 text-[13px] leading-snug text-hero-foreground/60">
-              Rekam rute &amp; jarak otomatis lewat GPS, atau catat manual.
-            </p>
+          <div className="hero-gradient relative overflow-hidden rounded-[28px] p-5 text-white shadow-[0_20px_50px_-20px_rgba(11,44,177,0.55)]">
+            <span aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 opacity-40" />
+            <div className="relative">
+              <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-white/50">
+                <Bike size={13} className="shrink-0" />
+                <span className="truncate">
+                  {vehicle.name}
+                  {vehicle.plate ? ` · ${vehicle.plate}` : ''}
+                </span>
+              </div>
+              <h2 className="mt-2 text-xl font-extrabold tracking-tight">Rekam Perjalanan</h2>
+              <p className="mt-1 text-[13px] leading-snug text-white/60">
+                Rekam rute &amp; jarak otomatis lewat GPS, atau catat manual.
+              </p>
 
-            <div className="mt-5 space-y-2.5">
-              <Btn variant="lime" full onClick={onStartTracking}>
-                <Play size={17} /> Mulai Rekam GPS
-              </Btn>
-              <Btn variant="outline" full className={outlineOnHero} onClick={onAddManual}>
-                Catat Manual
-              </Btn>
-            </div>
+              <div className="mt-5 space-y-2.5">
+                <button
+                  type="button"
+                  onClick={onStartTracking}
+                  className="press inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-white text-[15px] font-extrabold text-[#0B1E3A] transition-colors hover:bg-white/90"
+                >
+                  <Play size={17} /> Mulai Rekam GPS
+                </button>
+                <Btn variant="outline" full className={outlineOnHero} onClick={onAddManual}>
+                  Catat Manual
+                </Btn>
+              </div>
 
-            <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-              <button
-                type="button"
-                role="switch"
-                aria-checked={autoTrack}
-                onClick={onToggleAutoTrack}
-                className={cn(
-                  'press inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-bold leading-none transition-colors',
-                  autoTrack ? 'bg-lime text-on-lime' : 'bg-white/10 text-hero-foreground'
-                )}
-              >
-                <span
+              <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={autoTrack}
+                  onClick={onToggleAutoTrack}
                   className={cn(
-                    'h-1.5 w-1.5 rounded-full transition-colors',
-                    autoTrack ? 'bg-hero' : 'bg-hero-foreground/40'
+                    'press inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-bold leading-none transition-colors',
+                    autoTrack ? 'bg-lime text-on-lime' : 'bg-white/10 text-white'
                   )}
-                />
-                Lacak Otomatis
-              </button>
-              <span className="text-[11px] font-semibold text-hero-foreground/50">
-                Rekam tanpa buka aplikasi
-              </span>
-            </div>
+                >
+                  <span
+                    className={cn(
+                      'h-1.5 w-1.5 rounded-full transition-colors',
+                      autoTrack ? 'bg-primary' : 'bg-white/40'
+                    )}
+                  />
+                  Lacak Otomatis
+                </button>
+                <span className="text-[11px] font-semibold text-white/50">
+                  Rekam tanpa buka aplikasi
+                </span>
+              </div>
 
-            {!nativeMode && (
-              <button
-                type="button"
-                onClick={() => setAndroidInfoOpen(true)}
-                className="press mt-4 flex w-full items-center gap-2.5 rounded-2xl bg-white/8 px-4 py-3 text-left ring-1 ring-white/15 transition-colors hover:bg-white/15"
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-lime text-on-lime">
-                  <Download size={16} />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-[12.5px] font-extrabold text-hero-foreground">
-                    Rekam saat layar terkunci? Pakai aplikasi Android
+              {!nativeMode && (
+                <button
+                  type="button"
+                  onClick={() => setAndroidInfoOpen(true)}
+                  className="press mt-4 flex w-full items-center gap-2.5 rounded-2xl bg-white/10 px-4 py-3 text-left ring-1 ring-white/15 transition-colors hover:bg-white/15"
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white">
+                    <Download size={16} />
                   </span>
-                  <span className="mt-0.5 block text-[11px] leading-snug text-hero-foreground/60">
-                    Browser berhenti merekam saat layar mati — layanan GPS native di aplikasi Android tidak
+                  <span className="min-w-0">
+                    <span className="block text-[12.5px] font-extrabold text-white">
+                      Rekam saat layar terkunci? Pakai aplikasi Android
+                    </span>
+                    <span className="mt-0.5 block text-[11px] leading-snug text-white/60">
+                      Browser berhenti merekam saat layar mati — layanan GPS native di aplikasi Android tidak
+                    </span>
                   </span>
-                </span>
-              </button>
-            )}
-          </Card>
-        ) : (
-          <Card className="overflow-hidden rounded-[28px] bg-hero text-hero-foreground">
-            <div className="flex items-center justify-between gap-3">
-              {locMode === 'gps' ? (
-                <Pill tone="lime">GPS Aktif</Pill>
-              ) : locMode === 'coarse' ? (
-                <Pill tone="amber">
-                  <span className="h-1.5 w-1.5 rounded-full bg-current" />
-                  Presisi Rendah
-                </Pill>
-              ) : (
-                <Pill tone="gray" className="animate-pulse">
-                  <span className="h-1.5 w-1.5 rounded-full bg-current" />
-                  Mencari GPS…
-                </Pill>
+                </button>
               )}
-              <span className="stat-num text-3xl text-hero-foreground">{elapsed}</span>
             </div>
-
-            <LiveTripMap
-              path={path}
-              current={currentPos}
-              heading={heading}
-              className="mt-3 h-56 w-full overflow-hidden rounded-[20px]"
-            />
-
-            <div className="mt-4">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-hero-foreground/50">
-                Jarak
-              </p>
-              <p className="mt-1 leading-none">
-                <span className="stat-num text-4xl text-hero-foreground">
-                  {formatKm1(tracking.distance)}
-                </span>
-                <span className="ml-1.5 text-sm font-bold text-hero-foreground/60">km</span>
-              </p>
-            </div>
-
-            {/* Statistik live: rata-rata kecepatan & titik GPS */}
-            {locMode !== 'waiting' && (
-              <div className="mt-3 grid grid-cols-2 gap-2">
-                <div className="rounded-2xl bg-white/10 px-3.5 py-2.5">
-                  <p className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-hero-foreground/55">
-                    <Gauge size={11} /> Rata-rata
-                  </p>
-                  <p className="mt-1 leading-none">
-                    <span className="stat-num text-[17px] text-hero-foreground">
-                      {liveAvg > 0 ? formatKm1(liveAvg) : '0'}
-                    </span>
-                    <span className="ml-1 text-[11px] font-bold text-hero-foreground/60">km/j</span>
-                  </p>
-                </div>
-                <div className="rounded-2xl bg-white/10 px-3.5 py-2.5">
-                  <p className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-hero-foreground/55">
-                    <Navigation size={11} /> Titik GPS
-                  </p>
-                  <p className="mt-1 leading-none">
-                    <span className="stat-num text-[17px] text-hero-foreground">
-                      {tracking.geoFixes}
-                    </span>
-                    <span className="ml-1 text-[11px] font-bold text-hero-foreground/60">fix</span>
-                  </p>
-                </div>
-              </div>
-            )}
-
-            {nativeMode ? (
-              <p className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-hero-foreground/60">
-                <Navigation size={12} className="text-lime" />
-                Layar terkunci pun tetap merekam — layanan GPS Android aktif dengan notifikasi persisten
-              </p>
-            ) : wakeOk ? (
-              wakeActive ? (
-                <p className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-hero-foreground/60">
-                  <Smartphone size={12} className="text-lime" />
-                  Layar dijaga tetap menyala selama merekam, km terus terhitung walau ponsel di saku
-                </p>
-              ) : (
-                <p className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-hero-foreground/60">
-                  <Smartphone size={12} className="text-warn" />
-                  Penjaga layar belum aktif, biarkan layar menyala agar km tetap tercatat
-                </p>
-              )
-            ) : (
-              <p className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-hero-foreground/60">
-                <Smartphone size={12} className="text-warn" />
-                Browser tidak mendukung penjaga layar, hindari layar mati saat merekam
-              </p>
-            )}
-
-            <Btn
-              variant="danger"
-              full
-              className="mt-4"
-              onClick={() => setFinishOpen(true)}
-              disabled={finishing}
-            >
-              <Square size={15} /> Selesai &amp; Simpan
-            </Btn>
-
-            {locMode === 'waiting' && (
-              <div className="mt-3 flex flex-col items-center gap-2 text-center">
-                <p className="text-[12px] font-semibold text-hero-foreground/70">
-                  Nyalakan GPS &amp; pastikan berada di luar ruangan agar jarak tercatat akurat
-                </p>
-                {(locStatus === 'denied' || locStatus === 'unavailable' || locWaitSec >= 12) && (
-                  <button
-                    type="button"
-                    onClick={onOpenGpsHelp}
-                    className="press mt-1 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl bg-warn/15 text-[13px] font-extrabold text-warn ring-1 ring-warn/30 transition-colors hover:bg-warn/25"
-                  >
-                    <MapPinOff size={16} />
-                    {locStatus === 'denied'
-                      ? 'Izin lokasi belum diberikan, ketuk untuk panduan'
-                      : 'GPS belum terdeteksi, ketuk untuk panduan aktifkan'}
-                  </button>
+          </div>
+        ) : (
+          <div className="hero-gradient relative overflow-hidden rounded-[28px] p-5 text-white shadow-[0_20px_50px_-20px_rgba(11,44,177,0.55)]">
+            <span aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 opacity-40" />
+            <div className="relative">
+              <div className="flex items-center justify-between gap-3">
+                {locMode === 'gps' ? (
+                  <Pill tone="lime">GPS Aktif</Pill>
+                ) : locMode === 'coarse' ? (
+                  <Pill tone="amber">
+                    <span className="h-1.5 w-1.5 rounded-full bg-current" />
+                    Presisi Rendah
+                  </Pill>
+                ) : (
+                  <span className="inline-flex animate-pulse items-center gap-1 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold leading-none text-white">
+                    <span className="h-1.5 w-1.5 rounded-full bg-current" />
+                    Mencari GPS…
+                  </span>
                 )}
+                <span className="stat-num text-3xl text-white">{elapsed}</span>
               </div>
-            )}
-          </Card>
+
+              <LiveTripMap
+                path={path}
+                current={currentPos}
+                heading={heading}
+                className="mt-3 h-56 w-full overflow-hidden rounded-[20px]"
+              />
+
+              <div className="mt-4">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-white/50">
+                  Jarak
+                </p>
+                <p className="mt-1 leading-none">
+                  <span className="stat-num text-4xl text-white">
+                    {formatKm1(tracking.distance)}
+                  </span>
+                  <span className="ml-1.5 text-sm font-bold text-white/60">km</span>
+                </p>
+              </div>
+
+              {/* Statistik live: rata-rata kecepatan & titik GPS */}
+              {locMode !== 'waiting' && (
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  <div className="glass-on-hero rounded-2xl px-3.5 py-2.5">
+                    <p className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-white/55">
+                      <Gauge size={11} /> Rata-rata
+                    </p>
+                    <p className="mt-1 leading-none">
+                      <span className="stat-num text-[17px] text-white">
+                        {liveAvg > 0 ? formatKm1(liveAvg) : '0'}
+                      </span>
+                      <span className="ml-1 text-[11px] font-bold text-white/60">km/j</span>
+                    </p>
+                  </div>
+                  <div className="glass-on-hero rounded-2xl px-3.5 py-2.5">
+                    <p className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-white/55">
+                      <Navigation size={11} /> Titik GPS
+                    </p>
+                    <p className="mt-1 leading-none">
+                      <span className="stat-num text-[17px] text-white">
+                        {tracking.geoFixes}
+                      </span>
+                      <span className="ml-1 text-[11px] font-bold text-white/60">fix</span>
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {nativeMode ? (
+                <p className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-white/60">
+                  <Navigation size={12} className="text-lime" />
+                  Layar terkunci pun tetap merekam — layanan GPS Android aktif dengan notifikasi persisten
+                </p>
+              ) : wakeOk ? (
+                wakeActive ? (
+                  <p className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-white/60">
+                    <Smartphone size={12} className="text-lime" />
+                    Layar dijaga tetap menyala selama merekam, km terus terhitung walau ponsel di saku
+                  </p>
+                ) : (
+                  <p className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-white/60">
+                    <Smartphone size={12} className="text-warn" />
+                    Penjaga layar belum aktif, biarkan layar menyala agar km tetap tercatat
+                  </p>
+                )
+              ) : (
+                <p className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-white/60">
+                  <Smartphone size={12} className="text-warn" />
+                  Browser tidak mendukung penjaga layar, hindari layar mati saat merekam
+                </p>
+              )}
+
+              <Btn
+                variant="danger"
+                full
+                className="mt-4 bg-white/10 text-warn hover:bg-white/20"
+                onClick={() => setFinishOpen(true)}
+                disabled={finishing}
+              >
+                <Square size={15} /> Selesai &amp; Simpan
+              </Btn>
+
+              {locMode === 'waiting' && (
+                <div className="mt-3 flex flex-col items-center gap-2 text-center">
+                  <p className="text-[12px] font-semibold text-white/70">
+                    Nyalakan GPS &amp; pastikan berada di luar ruangan agar jarak tercatat akurat
+                  </p>
+                  {(locStatus === 'denied' || locStatus === 'unavailable' || locWaitSec >= 12) && (
+                    <button
+                      type="button"
+                      onClick={onOpenGpsHelp}
+                      className="press mt-1 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl bg-warn/20 text-[13px] font-extrabold text-warn ring-1 ring-warn/40 transition-colors hover:bg-warn/30"
+                    >
+                      <MapPinOff size={16} />
+                      {locStatus === 'denied'
+                        ? 'Izin lokasi belum diberikan, ketuk untuk panduan'
+                        : 'GPS belum terdeteksi, ketuk untuk panduan aktifkan'}
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
         )}
       </Section>
 
@@ -598,9 +609,9 @@ export function RideView(props: RideViewProps) {
             tempuh bisa tidak tercatat — ini batasan platform, bukan gangguan
             aplikasi.
           </p>
-          <div className="rounded-2xl bg-lime/10 p-4 ring-1 ring-lime/30">
+          <div className="rounded-2xl bg-primary/10 p-4 ring-1 ring-primary/25">
             <p className="flex items-center gap-2 text-[13px] font-extrabold text-foreground">
-              <Download size={16} className="text-foreground" />
+              <Download size={16} className="text-primary" />
               Solusi: aplikasi Android MotoMate
             </p>
             <ul className="mt-2 space-y-1.5 text-[12.5px] leading-relaxed text-muted-foreground">
@@ -746,7 +757,7 @@ function SheetFinish({
         )}
 
         <div className="flex flex-col gap-2">
-          <Btn variant="lime" full onClick={onSave} disabled={empty || finishing}>
+          <Btn variant="dark" full onClick={onSave} disabled={empty || finishing}>
             <Square size={15} /> {finishing ? 'Menyimpan…' : 'Selesai & Simpan'}
           </Btn>
           <Btn variant="danger" full onClick={onDiscard} disabled={finishing}>

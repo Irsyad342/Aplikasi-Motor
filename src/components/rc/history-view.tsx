@@ -289,14 +289,14 @@ export function HistoryView({
                 onClick={() => setTab(t.key)}
                 className={cn(
                   'press relative flex min-h-9 items-center justify-center rounded-full text-[13px] font-bold transition-colors',
-                  active ? 'text-on-lime' : 'text-muted-foreground'
+                  active ? 'text-primary-foreground' : 'text-muted-foreground'
                 )}
               >
                 {active && (
                   <motion.span
                     layoutId="hist-tab"
                     transition={{ type: 'spring', damping: 30, stiffness: 380 }}
-                    className="absolute inset-0 rounded-full bg-lime"
+                    className="btn-primary-shadow absolute inset-0 rounded-full bg-primary"
                   />
                 )}
                 <span className="relative z-10">{t.label}</span>
