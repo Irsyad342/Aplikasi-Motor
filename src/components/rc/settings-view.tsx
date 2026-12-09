@@ -73,6 +73,8 @@ export interface SettingsViewProps {
   onBack: () => void
   /** Buka halaman Riwayat lengkap */
   onOpenHistory: () => void
+  /** Buka halaman Motor (profil kendaraan lengkap) */
+  onOpenVehicle: () => void
   /** Simpan perubahan profil (nama/email) ke server */
   onRenameUser: (data: { name?: string; email?: string }) => Promise<void>
 }
@@ -183,6 +185,7 @@ export function SettingsView({
   onLogout,
   onBack,
   onOpenHistory,
+  onOpenVehicle,
   onRenameUser,
 }: SettingsViewProps) {
   const { theme, setTheme } = useTheme()
@@ -247,7 +250,7 @@ export function SettingsView({
       {/* ---------- A. Header profil ---------- */}
       <FadeUp delay={0.04}>
         <Card className="flex items-center gap-4">
-          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-ink text-[20px] font-extrabold text-background">
+          <span className="hero-gradient flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-[20px] font-extrabold text-white shadow-[0_10px_24px_-8px_rgba(11,44,177,0.5)]">
             {initials(user.name)}
           </span>
           <div className="min-w-0 flex-1">
@@ -395,9 +398,9 @@ export function SettingsView({
             Servis Terakhir
           </h2>
           {lastService ? (
-            <Card className="relative overflow-hidden border-lime/50 bg-gradient-to-br from-lime/15 via-card to-card">
+            <Card className="relative overflow-hidden border-primary/30 bg-gradient-to-br from-primary/10 via-card to-card">
               <div className="flex items-start gap-3.5">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-lime text-on-lime">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
                   <Wrench size={20} />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -496,7 +499,7 @@ export function SettingsView({
                       <span
                         className={cn(
                           'relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ring-4 ring-card',
-                          i === 0 ? 'bg-lime text-on-lime' : 'bg-muted text-foreground'
+                          i === 0 ? 'bg-primary text-white' : 'bg-muted text-foreground'
                         )}
                       >
                         <Icon size={14} />
@@ -547,6 +550,12 @@ export function SettingsView({
               }}
             />
             <MenuRow
+              icon={Gauge}
+              title="Motor Saya"
+              desc="Profil kendaraan, odometer & statistik"
+              onClick={onOpenVehicle}
+            />
+            <MenuRow
               icon={Bike}
               title="Pengaturan Kendaraan"
               desc={`${vehicles.length} kendaraan terdaftar`}
@@ -589,12 +598,12 @@ export function SettingsView({
                   tabIndex={0}
                   className={cn(
                     'press relative h-7 w-12 shrink-0 rounded-full transition-colors',
-                    reminder ? 'bg-lime' : 'bg-border'
+                    reminder ? 'bg-primary' : 'bg-border'
                   )}
                 >
                   <span
                     className={cn(
-                      'absolute left-0.5 top-0.5 h-6 w-6 rounded-full bg-ink shadow-sm transition-transform',
+                      'absolute left-0.5 top-0.5 h-6 w-6 rounded-full bg-white shadow-sm transition-transform',
                       reminder && 'translate-x-5'
                     )}
                   />
@@ -670,7 +679,7 @@ export function SettingsView({
               {editError}
             </p>
           )}
-          <Btn variant="lime" full onClick={saveProfile} disabled={editSaving}>
+          <Btn variant="dark" full onClick={saveProfile} disabled={editSaving}>
             {editSaving ? 'Menyimpan…' : 'Simpan Perubahan'}
           </Btn>
         </div>
@@ -695,7 +704,7 @@ export function SettingsView({
                 className={cn(
                   'press min-h-20 rounded-2xl border text-[13px] font-bold transition-colors',
                   active
-                    ? 'border-lime bg-lime text-on-lime'
+                    ? 'border-primary bg-primary text-white'
                     : 'border-border bg-card text-muted-foreground'
                 )}
               >

@@ -92,8 +92,8 @@ function FloatChip({
     <div
       aria-hidden="true"
       className={cn(
-        'absolute z-10 flex items-center gap-1.5 rounded-xl border border-border/60 px-2 py-1.5 shadow-lg shadow-black/5',
-        tone === 'lime' ? 'border-lime bg-lime' : 'bg-card',
+        'absolute z-10 flex items-center gap-1.5 rounded-xl border border-border/60 px-2 py-1.5 shadow-lg shadow-black/5 backdrop-blur-sm',
+        tone === 'lime' ? 'border-lime bg-lime' : 'bg-card/90',
         active && 'mm-float',
         className
       )}
@@ -137,7 +137,7 @@ function PhoneFrame({ active, children }: { active: boolean; children: ReactNode
     <div
       aria-hidden="true"
       className={cn(
-        'relative w-[178px] rounded-[30px] border border-border/70 bg-card p-2.5 shadow-[0_24px_48px_-16px_rgba(16,17,16,0.28)] transition-colors duration-300 sm:w-[198px]',
+        'relative w-[178px] rounded-[30px] border border-border/70 bg-card p-2.5 shadow-[0_24px_48px_-16px_rgba(6,19,38,0.35)] transition-colors duration-300 sm:w-[198px]',
         active && 'mm-float-slow'
       )}
     >
@@ -147,12 +147,12 @@ function PhoneFrame({ active, children }: { active: boolean; children: ReactNode
   )
 }
 
-/** cahaya lime lembut — radial gradient, jauh lebih ringan daripada blur */
+/** cahaya biru lembut — radial gradient, jauh lebih ringan daripada blur */
 function SoftGlow() {
   return (
     <span
       aria-hidden="true"
-      className="absolute h-[260px] w-[260px] rounded-full bg-[radial-gradient(closest-side,rgba(223,255,0,0.16),transparent)]"
+      className="absolute h-[260px] w-[260px] rounded-full bg-[radial-gradient(closest-side,rgba(55,129,252,0.18),transparent)]"
     />
   )
 }
@@ -164,7 +164,7 @@ function IllustrationVehicle({ active }: { active: boolean }) {
       <SoftGlow />
       <span
         aria-hidden="true"
-        className={cn('absolute h-[292px] w-[292px] rounded-full border border-dashed border-lime/50', active && 'mm-spin')}
+        className={cn('absolute h-[292px] w-[292px] rounded-full border border-dashed border-sky/50', active && 'mm-spin')}
       />
       <span aria-hidden="true" className="absolute h-[344px] w-[344px] rounded-full border border-border/50" />
 
@@ -172,8 +172,8 @@ function IllustrationVehicle({ active }: { active: boolean }) {
         <PhoneFrame active={active}>
           {/* bar aplikasi mini */}
           <div className="flex items-center gap-1.5 px-1 pb-2">
-            <span className="flex h-5 w-5 items-center justify-center rounded-lg bg-lime">
-              <Bike size={11} className="text-on-lime" strokeWidth={2.4} />
+            <span className="flex h-5 w-5 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <Bike size={11} strokeWidth={2.4} />
             </span>
             <span className="text-[9px] font-extrabold tracking-tight text-foreground">MotoMate</span>
             <span className="ml-auto flex items-center gap-1">
@@ -182,10 +182,10 @@ function IllustrationVehicle({ active }: { active: boolean }) {
             </span>
           </div>
 
-          {/* kartu kendaraan */}
-          <div className="rounded-[18px] bg-lime p-2.5 text-on-lime">
+          {/* kartu kendaraan — ikon tampilan baru aplikasi */}
+          <div className="hero-gradient rounded-[18px] p-2.5 text-white">
             <div className="flex items-center gap-2">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-on-lime/15">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/15">
                 <Bike size={15} strokeWidth={2.2} />
               </span>
               <div className="min-w-0">
@@ -193,7 +193,7 @@ function IllustrationVehicle({ active }: { active: boolean }) {
                 <p className="text-[8.5px] font-bold uppercase tracking-wider opacity-70">B 6421 XYZ</p>
               </div>
             </div>
-            <div className="mt-2 flex items-end justify-between rounded-[14px] bg-on-lime/10 px-2.5 py-1.5">
+            <div className="mt-2 flex items-end justify-between rounded-[14px] bg-white/10 px-2.5 py-1.5">
               <div>
                 <p className="text-[7.5px] font-bold uppercase tracking-wider opacity-70">Odometer</p>
                 <p className="text-[14px] font-extrabold leading-tight tabular-nums">12.480 km</p>
@@ -223,7 +223,7 @@ function IllustrationVehicle({ active }: { active: boolean }) {
               <span className="text-foreground">86%</span>
             </div>
             <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-muted">
-              <div className="h-full w-[86%] rounded-full bg-lime" />
+              <div className="h-full w-[86%] rounded-full bg-primary" />
             </div>
           </div>
         </PhoneFrame>
@@ -255,16 +255,16 @@ function IllustrationMaintenance({ active }: { active: boolean }) {
         <div className="relative">
           <span
             aria-hidden="true"
-            className={cn('absolute -inset-9 rounded-full border border-dashed border-lime/50', active && 'mm-spin')}
+            className={cn('absolute -inset-9 rounded-full border border-dashed border-sky/50', active && 'mm-spin')}
           />
           <span aria-hidden="true" className="absolute -inset-[64px] rounded-full border border-border/50" />
           <div
             className={cn(
-              'relative flex h-28 w-28 items-center justify-center rounded-[34px] bg-lime shadow-[0_18px_44px_-8px_rgba(163,230,53,0.55)]',
+              'hero-gradient relative flex h-28 w-28 items-center justify-center rounded-[34px] text-white shadow-[0_18px_44px_-8px_rgba(25,81,252,0.5)]',
               active && 'mm-float'
             )}
           >
-            <Bike size={54} className="text-on-lime" strokeWidth={2} />
+            <Bike size={54} strokeWidth={2} />
           </div>
         </div>
 
@@ -284,7 +284,7 @@ function IllustrationHistory({ active }: { active: boolean }) {
       <SoftGlow />
       <span
         aria-hidden="true"
-        className={cn('absolute h-[292px] w-[292px] rounded-full border border-dashed border-lime/50', active && 'mm-spin')}
+        className={cn('absolute h-[292px] w-[292px] rounded-full border border-dashed border-sky/50', active && 'mm-spin')}
       />
       <span aria-hidden="true" className="absolute h-[344px] w-[344px] rounded-full border border-border/50" />
 
@@ -292,8 +292,8 @@ function IllustrationHistory({ active }: { active: boolean }) {
         <PhoneFrame active={active}>
           {/* bar aplikasi mini */}
           <div className="flex items-center gap-1.5 px-1 pb-2">
-            <span className="flex h-5 w-5 items-center justify-center rounded-lg bg-lime">
-              <ChartColumn size={11} className="text-on-lime" strokeWidth={2.4} />
+            <span className="flex h-5 w-5 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <ChartColumn size={11} strokeWidth={2.4} />
             </span>
             <span className="text-[9px] font-extrabold tracking-tight text-foreground">Riwayat & Biaya</span>
           </div>
@@ -308,7 +308,7 @@ function IllustrationHistory({ active }: { active: boolean }) {
               {[38, 56, 44, 70, 52, 88].map((h, i) => (
                 <span
                   key={i}
-                  className={cn('flex-1 rounded-t-md', i === 5 ? 'bg-lime' : 'bg-border')}
+                  className={cn('flex-1 rounded-t-md', i === 5 ? 'bg-primary' : 'bg-border')}
                   style={{ height: `${h}%` }}
                 />
               ))}
@@ -323,8 +323,8 @@ function IllustrationHistory({ active }: { active: boolean }) {
           {/* catatan perawatan */}
           <div className="mt-2 space-y-1.5">
             <div className="flex items-center gap-2 rounded-xl bg-muted px-2.5 py-1.5">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-lime">
-                <Droplets size={11} className="text-on-lime" strokeWidth={2.4} />
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <Droplets size={11} strokeWidth={2.4} />
               </span>
               <span className="min-w-0">
                 <span className="block truncate text-[9.5px] font-extrabold leading-tight text-foreground">Oli mesin</span>
@@ -360,53 +360,53 @@ const ILLUSTRATIONS = [IllustrationVehicle, IllustrationMaintenance, Illustratio
     aplikasi agar perbedaan terang dan gelap selalu terlihat berdampingan */
 function MiniPhone({ mode }: { mode: 'light' | 'dark' }) {
   const dark = mode === 'dark'
-  const surface = dark ? 'border-white/10 bg-[#262823]' : 'border-[#101110]/10 bg-white'
-  const row = dark ? 'bg-[#32342c]' : 'bg-[#ecece7]'
-  const text = dark ? 'text-[#f3f3f0]' : 'text-[#101110]'
-  const sub = dark ? 'text-[#b8bab2]' : 'text-[#63655f]'
-  const ok = dark ? 'text-[#dfff00]' : 'text-[#a4cc0d]'
-  const warn = dark ? 'text-[#f5c518]' : 'text-[#e8a317]'
+  const surface = dark ? 'border-white/10 bg-[#0B1E3A]' : 'border-[#14243A]/10 bg-white'
+  const row = dark ? 'bg-[#12294A]' : 'bg-[#EAF1FB]'
+  const text = dark ? 'text-[#F5F8FF]' : 'text-[#14243A]'
+  const sub = dark ? 'text-[#A9BCD4]' : 'text-[#64748B]'
+  const ok = dark ? 'text-[#A3E635]' : 'text-[#65A30D]'
+  const warn = dark ? 'text-[#FBBF24]' : 'text-[#D97706]'
 
   return (
     <span aria-hidden="true" className={cn('block w-full rounded-[18px] border p-2', surface)}>
       {/* bar aplikasi mini */}
       <span className="flex items-center gap-1 px-0.5 pb-1.5">
-        <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-md bg-[#dfff00]">
-          <Bike size={9} className="text-[#101110]" strokeWidth={2.6} />
+        <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-md bg-[#1951FC]">
+          <Bike size={9} className="text-white" strokeWidth={2.6} />
         </span>
         <span className={cn('text-[7.5px] font-extrabold tracking-tight', text)}>MotoMate</span>
-        <span className={cn('ml-auto h-1 w-1 rounded-full', dark ? 'bg-[#dfff00]' : 'bg-[#a4cc0d]')} />
+        <span className={cn('ml-auto h-1 w-1 rounded-full', dark ? 'bg-[#A3E635]' : 'bg-[#65A30D]')} />
       </span>
 
-      {/* kartu kendaraan mini */}
-      <span className="block rounded-[12px] bg-[#dfff00] p-1.5">
+      {/* kartu kendaraan mini — gradien biru seperti tampilan baru */}
+      <span className="block rounded-[12px] bg-gradient-to-br from-[#0B2CB1] to-[#1951FC] p-1.5">
         <span className="flex items-center gap-1">
-          <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-md bg-[#101110]/10">
-            <Bike size={10} className="text-[#101110]" strokeWidth={2.4} />
+          <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-md bg-white/20">
+            <Bike size={10} className="text-white" strokeWidth={2.4} />
           </span>
           <span className="min-w-0">
-            <span className="block truncate text-[7.5px] font-extrabold leading-tight text-[#101110]">Beat Sto</span>
-            <span className="block text-[6px] font-bold uppercase tracking-wider text-[#101110]/60">B 6421 XYZ</span>
+            <span className="block truncate text-[7.5px] font-extrabold leading-tight text-white">Beat Sto</span>
+            <span className="block text-[6px] font-bold uppercase tracking-wider text-white/70">B 6421 XYZ</span>
           </span>
         </span>
-        <span className="mt-1 flex items-end justify-between rounded-[8px] bg-[#101110]/10 px-1.5 py-1">
+        <span className="mt-1 flex items-end justify-between rounded-[8px] bg-white/15 px-1.5 py-1">
           <span>
-            <span className="block text-[5.5px] font-bold uppercase tracking-wider text-[#101110]/60">Odometer</span>
-            <span className="block text-[10px] font-extrabold leading-tight text-[#101110]">12.400 km</span>
+            <span className="block text-[5.5px] font-bold uppercase tracking-wider text-white/70">Odometer</span>
+            <span className="block text-[10px] font-extrabold leading-tight text-white">12.400 km</span>
           </span>
-          <Gauge size={9} className="text-[#101110]/70" />
+          <Gauge size={9} className="text-white/70" />
         </span>
       </span>
 
       {/* kondisi komponen mini */}
       <span className="mt-1.5 block space-y-1">
         <span className={cn('flex items-center gap-1 rounded-lg px-1.5 py-1', row)}>
-          <span className={cn('h-1 w-1 shrink-0 rounded-full', dark ? 'bg-[#dfff00]' : 'bg-[#a4cc0d]')} />
+          <span className={cn('h-1 w-1 shrink-0 rounded-full', dark ? 'bg-[#A3E635]' : 'bg-[#65A30D]')} />
           <span className={cn('text-[7px] font-bold', text)}>Oli mesin</span>
           <span className={cn('ml-auto text-[6.5px] font-extrabold', ok)}>Sehat</span>
         </span>
         <span className={cn('flex items-center gap-1 rounded-lg px-1.5 py-1', row)}>
-          <span className="h-1 w-1 shrink-0 rounded-full bg-[#f5c518]" />
+          <span className="h-1 w-1 shrink-0 rounded-full bg-[#FBBF24]" />
           <span className={cn('text-[7px] font-bold', text)}>Rem cakram</span>
           <span className={cn('ml-auto text-[6.5px] font-extrabold', warn)}>Cek 40%</span>
         </span>
@@ -418,8 +418,8 @@ function MiniPhone({ mode }: { mode: 'light' | 'dark' }) {
           <span>Kesehatan motor</span>
           <span className={text}>86%</span>
         </span>
-        <span className={cn('mt-0.5 block h-1 overflow-hidden rounded-full', row)}>
-          <span className="block h-full w-[86%] rounded-full bg-[#dfff00]" />
+        <span className={cn('mt-1 block h-1 overflow-hidden rounded-full', row)}>
+          <span className="block h-full w-[86%] rounded-full bg-[#1951FC]" />
         </span>
       </span>
     </span>
@@ -453,22 +453,22 @@ function ThemePreview({
       <span
         className={cn(
           'relative block w-full rounded-[22px] p-1 ring-2 transition-[box-shadow] duration-300',
-          selected ? 'ring-lime ring-offset-2 ring-offset-background' : 'ring-transparent'
+          selected ? 'ring-primary ring-offset-2 ring-offset-background' : 'ring-transparent'
         )}
       >
         <span aria-hidden="true" className={cn('block', tilt)}>
           <MiniPhone mode={mode} />
         </span>
         {selected && (
-          <span className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-lime shadow-md ring-2 ring-background">
-            <Check size={12} className="text-on-lime" strokeWidth={3} />
+          <span className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-primary shadow-md ring-2 ring-background">
+            <Check size={12} className="text-white" strokeWidth={3} />
           </span>
         )}
       </span>
       <span
         className={cn(
           'mt-2.5 flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-extrabold transition-colors duration-300',
-          selected ? 'bg-lime text-on-lime' : 'bg-muted text-muted-foreground'
+          selected ? 'bg-primary text-white' : 'bg-muted text-muted-foreground'
         )}
       >
         <Icon size={11} strokeWidth={2.4} />
@@ -492,7 +492,7 @@ function IllustrationTheme({
       <SoftGlow />
       <span
         aria-hidden="true"
-        className={cn('absolute h-[280px] w-[280px] rounded-full border border-dashed border-lime/50', active && 'mm-spin')}
+        className={cn('absolute h-[280px] w-[280px] rounded-full border border-dashed border-sky/50', active && 'mm-spin')}
       />
       <span aria-hidden="true" className="absolute h-[340px] w-[340px] rounded-full border border-border/50" />
 
@@ -614,7 +614,7 @@ export function IntroView({ onDone }: { onDone: () => void }) {
         </main>
 
         {/* ===== BAWAH: indikator + teks + satu tombol utama ===== */}
-        <footer className="relative z-10 rounded-t-[30px] border border-b-0 border-border/70 bg-card pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3.5 shadow-[0_-10px_36px_-18px_rgba(16,17,16,0.18)] transition-colors duration-300">
+        <footer className="glass relative z-10 rounded-t-[30px] border border-b-0 border-border/70 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3.5 shadow-[0_-10px_36px_-18px_rgba(6,19,38,0.28)] transition-colors duration-300">
           <span aria-hidden="true" className="mx-auto block h-1 w-10 rounded-full bg-border" />
 
           {/* baris indikator: tombol kembali kecil di kiri, dot di tengah */}
@@ -633,7 +633,7 @@ export function IntroView({ onDone }: { onDone: () => void }) {
               {/* indikator aktif bergeser dengan transform saja */}
               <span
                 aria-hidden="true"
-                className="absolute left-0 top-1/2 z-10 h-1.5 w-7 rounded-full bg-foreground transition-transform duration-300 ease-out"
+                className="absolute left-0 top-1/2 z-10 h-1.5 w-7 rounded-full bg-primary transition-transform duration-300 ease-out"
                 style={{ marginTop: -3, transform: `translateX(${slide * 18 - 5}px)` }}
               />
               {SLIDES.map((s, i) => (
@@ -644,7 +644,7 @@ export function IntroView({ onDone }: { onDone: () => void }) {
                   aria-selected={i === slide}
                   aria-label={`Slide ${i + 1}: ${s.title}`}
                   onClick={() => go(i)}
-                  className="grid h-7 w-[18px] place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+                  className="grid h-7 w-[18px] place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                 >
                   <span className="block h-1.5 w-1.5 rounded-full bg-border" />
                 </button>
@@ -667,7 +667,7 @@ export function IntroView({ onDone }: { onDone: () => void }) {
             <button
               type="button"
               onClick={next}
-              className="press inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-lime text-[15px] font-extrabold text-on-lime transition-[filter] hover:brightness-105"
+              className="btn-primary-shadow press inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary text-[15px] font-extrabold text-primary-foreground transition-[filter] hover:brightness-110"
             >
               {last ? 'Mulai Sekarang' : 'Lanjut'}
               {!last && (
