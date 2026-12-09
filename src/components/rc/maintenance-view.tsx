@@ -57,8 +57,8 @@ function shortLabel(s: ComponentStatus): string {
   return s === 'ganti' ? 'Ganti' : s === 'segera' ? 'Segera' : 'Sehat'
 }
 
-/** Kartu indikator putih kecil di dalam panel lime — angka + titik status.
-    Warna teks statis (tinta gelap) karena latar tile putih di kedua tema. */
+/** Kartu indikator kaca kecil di dalam panel hero gradien — angka + titik status.
+    Teks putih karena latar kaca gelap di kedua tema. */
 function IndicatorTile({
   label,
   value,
@@ -69,16 +69,16 @@ function IndicatorTile({
   dot: 'sehat' | 'segera' | 'ganti'
 }) {
   const dotCls =
-    dot === 'ganti' ? 'bg-[#ff4d3d]' : dot === 'segera' ? 'bg-[#e8a317]' : 'bg-[#a4cc0d]'
+    dot === 'ganti' ? 'bg-danger' : dot === 'segera' ? 'bg-warn' : 'bg-lime'
   return (
-    <div className="min-w-0 rounded-[18px] bg-white px-2.5 py-2.5 shadow-[0_1px_2px_rgba(16,17,16,0.08)]">
+    <div className="glass-on-hero min-w-0 rounded-[18px] px-2.5 py-2.5">
       <span className="flex items-center gap-1">
         <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', dotCls)} aria-hidden="true" />
-        <span className="truncate text-[9px] font-bold uppercase tracking-[0.04em] text-[#63655f]">
+        <span className="truncate text-[9px] font-bold uppercase tracking-[0.04em] text-white/60">
           {label}
         </span>
       </span>
-      <span className="stat-num mt-1 block text-[22px] leading-none text-[#101110]">{value}</span>
+      <span className="stat-num mt-1 block text-[22px] leading-none text-white">{value}</span>
     </div>
   )
 }
@@ -133,42 +133,45 @@ export function MaintenanceView({
         <h1 className="text-2xl font-extrabold tracking-tight text-foreground">Perawatan</h1>
       </motion.header>
 
-      {/* Panel kondisi — dashboard lime ala MotoMate: profil kendaraan, persen sehat,
-          progress bar, dan ringkasan status dalam satu kartu minimalis */}
+      {/* Panel kondisi — dashboard gradien biru premium: profil kendaraan, persen sehat,
+          progress bar, dan ringkasan status dalam satu kartu glassmorphism */}
       <motion.section {...fade} aria-label="Ringkasan kondisi komponen">
-        <div className="rounded-[28px] bg-lime p-5 text-on-lime">
-          {/* Profil kendaraan */}
-          <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-on-lime/10">
-              <Bike size={20} />
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-[15px] font-extrabold leading-tight">{vehicle.name}</p>
-              <p className="mt-0.5 text-[12px] font-bold opacity-70">{formatKm(vehicle.odometer)} km odometer</p>
+        <div className="hero-gradient relative overflow-hidden rounded-[28px] p-5 text-white shadow-[0_20px_50px_-20px_rgba(11,44,177,0.55)]">
+          <span aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 opacity-40" />
+          <div className="relative">
+            {/* Profil kendaraan */}
+            <div className="flex items-center gap-3">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/15">
+                <Bike size={20} />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-[15px] font-extrabold leading-tight">{vehicle.name}</p>
+                <p className="mt-0.5 text-[12px] font-bold text-white/70">{formatKm(vehicle.odometer)} km odometer</p>
+              </div>
+              <span className="shrink-0 rounded-full bg-lime px-3 py-1.5 text-[11px] font-extrabold leading-none text-on-lime">
+                {installed.length} Dipantau
+              </span>
             </div>
-            <span className="shrink-0 rounded-full bg-on-lime px-3 py-1.5 text-[11px] font-extrabold leading-none text-lime">
-              {installed.length} Dipantau
-            </span>
-          </div>
 
-          {/* Indikator kondisi — tiga kartu putih, selalu tampil ketiganya */}
-          {installed.length > 0 ? (
-            <div className="mt-5 grid grid-cols-3 gap-2">
-              <IndicatorTile label="Sehat" value={counts.sehat} dot="sehat" />
-              <IndicatorTile label="Segera" value={counts.segera} dot="segera" />
-              <IndicatorTile label="Jatuh Tempo" value={counts.ganti} dot="ganti" />
-            </div>
-          ) : (
-            <p className="mt-5 text-[13px] font-bold leading-snug opacity-90">
-              Belum ada komponen dipantau. Pasang dari katalog di bawah untuk mulai memantau kondisi motor.
-            </p>
-          )}
+            {/* Indikator kondisi — tiga kartu kaca, selalu tampil ketiganya */}
+            {installed.length > 0 ? (
+              <div className="mt-5 grid grid-cols-3 gap-2">
+                <IndicatorTile label="Sehat" value={counts.sehat} dot="sehat" />
+                <IndicatorTile label="Segera" value={counts.segera} dot="segera" />
+                <IndicatorTile label="Jatuh Tempo" value={counts.ganti} dot="ganti" />
+              </div>
+            ) : (
+              <p className="mt-5 text-[13px] font-bold leading-snug text-white/85">
+                Belum ada komponen dipantau. Pasang dari katalog di bawah untuk mulai memantau kondisi motor.
+              </p>
+            )}
+          </div>
         </div>
       </motion.section>
 
       {/* Mode pilih komponen */}
       <motion.div {...fade}>
-        <Btn full variant={selectMode ? 'lime' : 'outline'} onClick={onToggleSelectMode}>
+        <Btn full variant={selectMode ? 'dark' : 'outline'} onClick={onToggleSelectMode}>
           {selectMode
             ? `Batal Pilih${selectedIds.size > 0 ? ` (${selectedIds.size})` : ''}`
             : 'Pilih Komponen'}
@@ -208,18 +211,18 @@ export function MaintenanceView({
                     {...(selectMode ? { onClick: () => onToggleSelect(c) } : {})}
                     className={cn(
                       'flex h-full flex-col p-4',
-                      selectMode && selected && 'border-lime bg-lime/5'
+                      selectMode && selected && 'border-primary bg-primary/5'
                     )}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                         <ComponentIcon icon={c.icon} size={19} />
                       </span>
                       {selectMode ? (
                         <span
                           className={cn(
                             'flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors',
-                            selected ? 'border-lime bg-lime text-on-lime' : 'border-border'
+                            selected ? 'border-primary bg-primary text-white' : 'border-border'
                           )}
                         >
                           {selected && <Check size={14} strokeWidth={3} />}
@@ -251,7 +254,7 @@ export function MaintenanceView({
                         type="button"
                         onClick={() => onOpenDetail(c.id)}
                         aria-label={`Detail ${c.name}`}
-                        className="press mt-3 min-w-0 flex-1 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="press mt-3 min-w-0 flex-1 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                       >
                         <span className="block truncate text-[13px] font-bold text-foreground">
                           {c.name}
@@ -307,7 +310,7 @@ export function MaintenanceView({
                 <button
                   type="button"
                   onClick={() => onInstall(c)}
-                  className="press mt-2.5 inline-flex min-h-8 w-full items-center justify-center gap-1 rounded-full bg-lime text-[11px] font-bold text-on-lime transition-[filter] hover:brightness-105"
+                  className="press mt-2.5 inline-flex min-h-8 w-full items-center justify-center gap-1 rounded-full bg-primary text-[11px] font-bold text-white transition-[filter] hover:brightness-110"
                 >
                   <Plus size={13} strokeWidth={2.6} /> Pasang
                 </button>
@@ -320,7 +323,7 @@ export function MaintenanceView({
       {/* Panduan khusus — halaman terpisah Perawatan CVT & Throttle Body */}
       <motion.div {...fade}>
         <Card padded={false} onClick={onOpenCvtGuide} className="flex items-center gap-3 p-4">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-lime text-on-lime">
+          <span className="hero-gradient flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white">
             <Cog size={20} />
           </span>
           <div className="min-w-0 flex-1">
@@ -330,7 +333,7 @@ export function MaintenanceView({
           {/* span, bukan tombol — Card sudah jadi <button>, hindari button bersarang */}
           <span
             aria-hidden="true"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-background"
+            className="btn-primary-shadow flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-white"
           >
             <ArrowUpRight size={18} />
           </span>
@@ -340,14 +343,14 @@ export function MaintenanceView({
       {/* CTA bengkel */}
       <motion.div {...fade}>
         <Card className="flex items-center gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-lime text-on-lime">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
             <MapPin size={20} />
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-sm font-extrabold text-foreground">Butuh bengkel?</p>
             <p className="text-[12px] text-muted-foreground">Temukan bengkel terdekat di Pulau Jawa</p>
           </div>
-          <IconBtn label="Temukan bengkel" tone="lime" onClick={onOpenBengkel}>
+          <IconBtn label="Temukan bengkel" tone="dark" onClick={onOpenBengkel}>
             <ArrowUpRight size={18} />
           </IconBtn>
         </Card>

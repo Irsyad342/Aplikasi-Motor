@@ -1,7 +1,7 @@
 'use client'
 
 /**
- * HomeView — layar utama MotoMate (design system "Neon Lime").
+ * HomeView — layar utama MotoMate (design system "Modern Blue Experience").
  * Semua data dihitung dari props, tanpa data dummy.
  */
 
@@ -46,6 +46,8 @@ export interface HomeViewProps {
   onQuickAction: (a: QuickAction) => void
   onOpenBengkel: () => void
   onOpenDetail: (id: string) => void
+  /** Buka halaman Motor (profil kendaraan lengkap) */
+  onOpenVehicle?: () => void
 }
 
 // ---------- Helper ----------
@@ -93,6 +95,7 @@ export function HomeView({
   onQuickAction,
   onOpenBengkel,
   onOpenDetail,
+  onOpenVehicle,
 }: HomeViewProps) {
   // ----- Health ringkas -----
   const installed = useMemo(() => components.filter((c) => c.installed && c.health), [components])
@@ -185,91 +188,127 @@ export function HomeView({
 
   return (
     <div className="space-y-6">
-      {/* ---------- 1. Hero kendaraan (minimalis, tanpa foto) ---------- */}
+      {/* ---------- 1. Hero kendaraan — kartu gradien biru premium ---------- */}
       <Section>
-        <Card className="rounded-[28px]">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <h1 className="text-2xl font-extrabold break-words tracking-tight text-foreground">
-                {vehicle.name}
-              </h1>
-              <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                <Pill tone="dark">{vehicle.type === 'motor' ? 'Motor' : 'Mobil'}</Pill>
-                {vehicle.plate && <Pill tone="outline">{vehicle.plate}</Pill>}
+        <div className="hero-gradient relative overflow-hidden rounded-[28px] p-5 text-white shadow-[0_20px_50px_-20px_rgba(11,44,177,0.55)]">
+          <span aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 opacity-40" />
+          <div className="relative">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <h1 className="text-2xl font-extrabold break-words tracking-tight text-white">
+                  {vehicle.name}
+                </h1>
+                <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                  <span className="glass-on-hero inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-bold leading-none text-white">
+                    {vehicle.type === 'motor' ? 'Motor' : 'Mobil'}
+                  </span>
+                  {vehicle.plate && (
+                    <span className="glass-on-hero inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-bold leading-none text-white">
+                      {vehicle.plate}
+                    </span>
+                  )}
+                </div>
               </div>
+              <Pill tone={attentionCount > 0 ? 'red' : 'lime'} className="mt-1 shrink-0">
+                {attentionCount > 0 ? `${attentionCount} perlu perhatian` : 'Kondisi Prima'}
+              </Pill>
             </div>
-            <Pill tone={attentionCount > 0 ? 'red' : 'lime'} className="mt-1 shrink-0">
-              {attentionCount > 0 ? `${attentionCount} perlu perhatian` : 'Kondisi Prima'}
-            </Pill>
-          </div>
 
-          <div className="mt-5 flex items-end justify-between gap-3">
-            <div className="min-w-0">
-              <div className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
-                Odometer
+            <div className="mt-5 flex items-end justify-between gap-3">
+              <div className="min-w-0">
+                <div className="text-[11px] font-bold uppercase tracking-wide text-white/60">
+                  Odometer
+                </div>
+                <div className="stat-num text-4xl leading-tight text-white">
+                  {formatKm(vehicle.odometer)}
+                  <span className="ml-1 text-base font-bold text-white/60">km</span>
+                </div>
+                <p className="mt-1 truncate text-[12px] font-semibold text-white/60">
+                  {lastServiceLine}
+                </p>
               </div>
-              <div className="stat-num text-4xl leading-tight text-foreground">
-                {formatKm(vehicle.odometer)}
-                <span className="ml-1 text-base font-bold text-muted-foreground">km</span>
+              <div className="flex shrink-0 items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => onQuickAction('odometer')}
+                  aria-label="Perbarui odometer"
+                  title="Perbarui odometer"
+                  className="glass-on-hero press flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white"
+                >
+                  <Gauge size={18} />
+                </button>
+                <button
+                  type="button"
+                  onClick={onOpenBengkel}
+                  aria-label="Cari bengkel terdekat"
+                  title="Cari bengkel terdekat"
+                  className="glass-on-hero press flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white"
+                >
+                  <MapPin size={18} />
+                </button>
+                {onOpenVehicle && (
+                  <button
+                    type="button"
+                    onClick={onOpenVehicle}
+                    aria-label="Detail motor"
+                    title="Detail motor"
+                    className="glass-on-hero press flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white"
+                  >
+                    <ArrowUpRight size={18} />
+                  </button>
+                )}
               </div>
-              <p className="mt-1 truncate text-[12px] font-semibold text-muted-foreground">
-                {lastServiceLine}
-              </p>
             </div>
-            <div className="flex shrink-0 items-center gap-2">
-              <IconBtn label="Perbarui odometer" tone="lime" onClick={() => onQuickAction('odometer')}>
-                <Gauge size={18} />
-              </IconBtn>
-              <IconBtn label="Cari bengkel terdekat" tone="card" onClick={onOpenBengkel}>
-                <MapPin size={18} />
-              </IconBtn>
-            </div>
-          </div>
 
-          {/* Highlight info ringkas */}
-          <div className="mt-4 grid grid-cols-3 gap-2">
-            {nextDue && nextDue.health ? (
+            {/* Highlight info ringkas */}
+            <div className="mt-4 grid grid-cols-3 gap-2">
+              {nextDue && nextDue.health ? (
+                <HighlightTile
+                  tone="glass"
+                  label="Servis"
+                  dot={barTone(nextDue.health.status)}
+                  value={nextDue.name}
+                  sub={
+                    nextDue.health.kmRemaining > 0
+                      ? `Sisa ${formatKm(nextDue.health.kmRemaining)} km`
+                      : 'Jatuh tempo'
+                  }
+                  onClick={() => onOpenDetail(nextDue.id)}
+                />
+              ) : (
+                <HighlightTile
+                  tone="glass"
+                  label="Servis"
+                  dot={installed.length > 0 ? 'lime' : null}
+                  value={installed.length > 0 ? 'Aman' : '0'}
+                  sub={installed.length > 0 ? 'Semua sehat' : 'Belum ada'}
+                />
+              )}
               <HighlightTile
-                label="Servis"
-                dot={barTone(nextDue.health.status)}
-                value={nextDue.name}
-                sub={
-                  nextDue.health.kmRemaining > 0
-                    ? `Sisa ${formatKm(nextDue.health.kmRemaining)} km`
-                    : 'Jatuh tempo'
+                tone="glass"
+                label="Bulan Ini"
+                value={
+                  <>
+                    {formatKm(kmThisMonth)}
+                    <span className="ml-0.5 text-[11px] font-bold text-white/60">km</span>
+                  </>
                 }
-                onClick={() => onOpenDetail(nextDue.id)}
+                sub="jarak tempuh"
               />
-            ) : (
               <HighlightTile
-                label="Servis"
-                dot={installed.length > 0 ? 'lime' : null}
-                value={installed.length > 0 ? 'Aman' : '0'}
-                sub={installed.length > 0 ? 'Semua sehat' : 'Belum ada'}
+                tone="glass"
+                label="Biaya"
+                value={
+                  <>
+                    <span className="text-[11px] font-bold text-white/60">Rp</span>
+                    {formatRupiah(costThisMonth)}
+                  </>
+                }
+                sub="bulan ini"
               />
-            )}
-            <HighlightTile
-              label="Bulan Ini"
-              value={
-                <>
-                  {formatKm(kmThisMonth)}
-                  <span className="ml-0.5 text-[11px] font-bold text-muted-foreground">km</span>
-                </>
-              }
-              sub="jarak tempuh"
-            />
-            <HighlightTile
-              label="Biaya"
-              value={
-                <>
-                  <span className="text-[11px] font-bold text-muted-foreground">Rp</span>
-                  {formatRupiah(costThisMonth)}
-                </>
-              }
-              sub="bulan ini"
-            />
+            </div>
           </div>
-        </Card>
+        </div>
       </Section>
 
       {/* ---------- 2. Quick actions ---------- */}
@@ -283,8 +322,8 @@ export function HomeView({
               className={cn(
                 'press flex min-h-[76px] flex-col items-center justify-center gap-1.5 rounded-[22px] px-1 py-3',
                 primary
-                  ? 'bg-lime text-on-lime'
-                  : 'border border-border/70 bg-card text-foreground'
+                  ? 'btn-primary-shadow bg-primary text-white'
+                  : 'border border-border/60 bg-card text-foreground shadow-[0_1px_2px_rgba(6,19,38,0.04)]'
               )}
             >
               <Icon size={20} strokeWidth={2.2} />
@@ -301,7 +340,7 @@ export function HomeView({
           <StatCard
             className="col-span-2 flex-row items-center justify-between gap-4"
             icon={
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-lime text-on-lime">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <Route size={20} />
               </span>
             }
@@ -350,7 +389,7 @@ export function HomeView({
             title="Belum ada aktivitas"
             desc="Catat servis, biaya, atau mulai perjalanan untuk melihat riwayat di sini."
             action={
-              <Btn variant="lime" size="sm" onClick={() => onQuickAction('service')}>
+              <Btn variant="dark" size="sm" onClick={() => onQuickAction('service')}>
                 Catat Servis
               </Btn>
             }
@@ -362,7 +401,7 @@ export function HomeView({
       <Section delay={0.25}>
         <Card className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-lime text-on-lime">
+            <span className="hero-gradient flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white">
               <MapPin size={18} />
             </span>
             <div className="min-w-0">
@@ -372,7 +411,7 @@ export function HomeView({
               <p className="truncate text-[12px] text-muted-foreground">Cari bengkel di Pulau Jawa</p>
             </div>
           </div>
-          <IconBtn label="Buka peta bengkel" tone="lime" onClick={onOpenBengkel}>
+          <IconBtn label="Buka peta bengkel" tone="dark" onClick={onOpenBengkel}>
             <ArrowUpRight size={18} />
           </IconBtn>
         </Card>

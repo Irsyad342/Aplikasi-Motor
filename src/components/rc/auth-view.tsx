@@ -36,7 +36,7 @@ type Mode = 'login' | 'register'
 const INTRO_KEY = 'mm-intro'
 
 const inputCls =
-  'min-h-12 w-full rounded-2xl border border-input bg-card px-4 text-[15px] font-semibold text-foreground placeholder:font-medium placeholder:text-muted-foreground/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-50'
+  'min-h-12 w-full rounded-2xl border border-input bg-card px-4 text-[15px] font-semibold text-foreground placeholder:font-medium placeholder:text-muted-foreground/60 focus-visible:outline-none focus-visible:border-primary/50 focus-visible:ring-2 focus-visible:ring-primary/25 disabled:opacity-50'
 
 /** konten strip perkenalan mini di halaman login (selaras onboarding penuh) */
 const MINI_SLIDES = [
@@ -93,8 +93,8 @@ function MiniIntroCarousel() {
               const Icon = s.icon
               return (
                 <>
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-lime">
-                    <Icon size={19} className="text-on-lime" />
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                    <Icon size={19} />
                   </span>
                   <div className="min-w-0">
                     <p className="text-[13px] font-extrabold text-foreground">{s.title}</p>
@@ -128,7 +128,7 @@ function MiniIntroCarousel() {
               onClick={() => setIdx(i)}
               className={cn(
                 'h-1.5 rounded-full transition-all duration-300',
-                i === idx ? 'w-5 bg-foreground' : 'w-1.5 bg-border'
+                i === idx ? 'w-5 bg-primary' : 'w-1.5 bg-border'
               )}
             />
           ))}
@@ -198,7 +198,7 @@ export function AuthView({ onAuthed }: { onAuthed: (user: AuthUser) => void }) {
     if (intro === null) {
       return (
         <div className="flex min-h-dvh items-center justify-center bg-background">
-          <span className="h-10 w-10 animate-spin rounded-full border-4 border-lime border-t-transparent" />
+          <span className="h-10 w-10 animate-spin rounded-full border-4 border-primary border-t-transparent" />
         </div>
       )
     }
@@ -206,14 +206,23 @@ export function AuthView({ onAuthed }: { onAuthed: (user: AuthUser) => void }) {
   }
 
   return (
-    <div className="flex min-h-dvh justify-center bg-background px-4 pb-8 pt-7 sm:items-center sm:pb-4 sm:pt-4">
+    <div className="relative flex min-h-dvh justify-center overflow-hidden bg-background px-4 pb-8 pt-7 sm:items-center sm:pb-4 sm:pt-4">
+      {/* Dekorasi latar: cahaya biru lembut di sudut — premium, tanpa glow mencolok */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-32 -top-40 h-[420px] w-[420px] rounded-full bg-primary/10 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-44 -right-32 h-[460px] w-[460px] rounded-full bg-sky/15 blur-3xl"
+      />
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        className="flex w-full max-w-[400px] flex-col"
+        className="relative z-10 flex w-full max-w-[400px] flex-col"
       >
-        <div className="rounded-[32px] border border-border/60 bg-card p-6 shadow-[0_10px_40px_rgba(16,17,16,0.06)] sm:p-7">
+        <div className="glass rounded-[32px] border border-border/60 p-6 shadow-[0_20px_60px_-24px_rgba(6,19,38,0.35)] sm:p-7">
           {/* Bar brand ringkas — tanpa badge sparkle */}
           <Stagger>
             <span className="flex items-center gap-2.5">
@@ -320,7 +329,7 @@ export function AuthView({ onAuthed }: { onAuthed: (user: AuthUser) => void }) {
               <button
                 type="submit"
                 disabled={busy}
-                className="press inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-lime text-[15px] font-extrabold text-on-lime transition-[filter] hover:brightness-105 disabled:opacity-60"
+                className="btn-primary-shadow press inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary text-[15px] font-extrabold text-primary-foreground transition-[filter] hover:brightness-110 disabled:opacity-60"
               >
                 {busy && <Loader2 size={17} className="animate-spin" />}
                 {busy ? 'Memproses…' : isLogin ? 'Masuk' : 'Buat Akun'}
@@ -341,7 +350,7 @@ export function AuthView({ onAuthed }: { onAuthed: (user: AuthUser) => void }) {
               type="button"
               onClick={switchMode}
               disabled={busy}
-              className="press inline-flex min-h-12 w-full items-center justify-center rounded-full bg-ink text-[15px] font-extrabold text-background transition-opacity hover:opacity-90 disabled:opacity-60"
+              className="press inline-flex min-h-12 w-full items-center justify-center rounded-full border border-border bg-card text-[15px] font-extrabold text-foreground transition-colors hover:bg-muted disabled:opacity-60"
             >
               {isLogin ? 'Buat Akun Baru' : 'Masuk ke Akun'}
             </button>
