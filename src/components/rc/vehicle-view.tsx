@@ -80,66 +80,74 @@ export function VehicleView({
         <h1 className="text-2xl font-extrabold tracking-tight text-foreground">Kendaraan Saya</h1>
       </FadeUp>
 
-      {/* Hero profil — minimalis tanpa foto */}
+      {/* Hero profil — kartu gradien biru premium */}
       <FadeUp delay={0.04}>
-        <Card className="rounded-[28px]">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <h2 className="text-xl font-extrabold break-words tracking-tight text-foreground">
-                {vehicle.name}
-              </h2>
-              <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                <Pill tone="dark">
-                  {vehicle.type.toLowerCase().includes('mobil') ? (
-                    <Car size={12} />
-                  ) : (
-                    <Bike size={12} />
+        <div className="hero-gradient relative overflow-hidden rounded-[28px] p-5 text-white shadow-[0_20px_50px_-20px_rgba(11,44,177,0.55)]">
+          <span aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 opacity-40" />
+          <div className="relative">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <h2 className="text-xl font-extrabold break-words tracking-tight text-white">
+                  {vehicle.name}
+                </h2>
+                <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                  <span className="glass-on-hero inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-bold leading-none text-white">
+                    {vehicle.type.toLowerCase().includes('mobil') ? (
+                      <Car size={12} />
+                    ) : (
+                      <Bike size={12} />
+                    )}
+                    {vehicle.type === 'motor' ? 'Motor' : 'Mobil'}
+                  </span>
+                  {vehicle.plate && (
+                    <span className="glass-on-hero inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-bold leading-none text-white">
+                      {vehicle.plate}
+                    </span>
                   )}
-                  {vehicle.type === 'motor' ? 'Motor' : 'Mobil'}
-                </Pill>
-                {vehicle.plate && <Pill tone="outline">{vehicle.plate}</Pill>}
+                </div>
+              </div>
+              <Pill tone="lime" className="mt-1 shrink-0">
+                Aktif
+              </Pill>
+            </div>
+
+            <div className="mt-5">
+              <div className="text-[11px] font-bold uppercase tracking-wide text-white/60">
+                Odometer
+              </div>
+              <div className="stat-num text-3xl leading-tight text-white">
+                {formatKm(vehicle.odometer)}
+                <span className="ml-1 text-base font-bold text-white/60">km</span>
               </div>
             </div>
-            <Pill tone="lime" className="mt-1 shrink-0">
-              Aktif
-            </Pill>
-          </div>
 
-          <div className="mt-5">
-            <div className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
-              Odometer
+            {/* Highlight ringkas */}
+            <div className="mt-4 grid grid-cols-3 gap-2">
+              <HighlightTile tone="glass" label="Dipantau" value={installedCount} sub="komponen" />
+              <HighlightTile tone="glass" label="Servis" value={records.length} sub="total catatan" />
+              <HighlightTile
+                tone="glass"
+                label="Jarak"
+                value={
+                  <>
+                    {formatKm1(totalKm)}
+                    <span className="ml-0.5 text-[11px] font-bold text-white/60">km</span>
+                  </>
+                }
+                sub="total tempuh"
+              />
             </div>
-            <div className="stat-num text-3xl leading-tight text-foreground">
-              {formatKm(vehicle.odometer)}
-              <span className="ml-1 text-base font-bold text-muted-foreground">km</span>
+
+            <div className="mt-4 flex gap-2.5">
+              <Btn variant="outline" className="flex-1 border-white/25 bg-white/10 text-white hover:bg-white/20" onClick={onEditOdometer}>
+                <Gauge size={16} /> Update KM
+              </Btn>
+              <Btn variant="outline" className="flex-1 border-white/25 bg-white/10 text-white hover:bg-white/20" onClick={onEditVehicle}>
+                <Pencil size={16} /> Ubah Data
+              </Btn>
             </div>
           </div>
-
-          {/* Highlight ringkas */}
-          <div className="mt-4 grid grid-cols-3 gap-2">
-            <HighlightTile label="Dipantau" value={installedCount} sub="komponen" />
-            <HighlightTile label="Servis" value={records.length} sub="total catatan" />
-            <HighlightTile
-              label="Jarak"
-              value={
-                <>
-                  {formatKm1(totalKm)}
-                  <span className="ml-0.5 text-[11px] font-bold text-muted-foreground">km</span>
-                </>
-              }
-              sub="total tempuh"
-            />
-          </div>
-
-          <div className="mt-4 flex gap-2.5">
-            <Btn variant="lime" className="flex-1" onClick={onEditOdometer}>
-              <Gauge size={16} /> Update KM
-            </Btn>
-            <Btn variant="outline" className="flex-1" onClick={onEditVehicle}>
-              <Pencil size={16} /> Ubah Data
-            </Btn>
-          </div>
-        </Card>
+        </div>
       </FadeUp>
 
       {/* Kendaraan lain */}
@@ -154,7 +162,7 @@ export function VehicleView({
                   onClick={() => onSwitchVehicle(v.id)}
                   className="w-36 shrink-0 p-3"
                 >
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-muted text-muted-foreground">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary">
                     {v.type.toLowerCase().includes('mobil') ? (
                       <Car size={16} />
                     ) : (
@@ -196,7 +204,7 @@ export function VehicleView({
               {lastRecords.map((r) => (
                 <Card key={r.id} onClick={() => onOpenDetail(r.componentId)} className="p-3.5">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                       <ComponentIcon icon={r.componentIcon} size={18} />
                     </span>
                     <div className="min-w-0 flex-1">

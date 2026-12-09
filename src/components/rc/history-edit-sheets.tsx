@@ -92,7 +92,7 @@ export function EditTripSheet({
         <p className="rounded-2xl bg-muted px-4 py-3 text-[12px] leading-relaxed text-muted-foreground">
           {HINT_SYNC}. Mengubah jarak akan menyesuaikan odometer kendaraan.
         </p>
-        <Btn variant="lime" full onClick={submit} disabled={saving || !trip}>
+        <Btn variant="dark" full onClick={submit} disabled={saving || !trip}>
           {saving ? 'Menyimpan…' : 'Simpan Perubahan'}
         </Btn>
       </div>
@@ -210,7 +210,7 @@ export function EditExpenseSheet({
             onChange={(e) => setDate(e.target.value)}
           />
         </Field>
-        <Btn variant="lime" full onClick={submit} disabled={saving || !expense}>
+        <Btn variant="dark" full onClick={submit} disabled={saving || !expense}>
           {saving ? 'Menyimpan…' : 'Simpan Perubahan'}
         </Btn>
       </div>
@@ -289,7 +289,7 @@ export function EditRecordSheet({
               onClick={() => setType(t)}
               className={`press min-h-11 rounded-2xl border text-sm font-bold ${
                 type === t
-                  ? 'border-lime bg-lime text-on-lime'
+                  ? 'border-primary bg-primary text-white'
                   : 'border-input bg-card text-muted-foreground'
               }`}
             >
@@ -342,7 +342,7 @@ export function EditRecordSheet({
         <p className="rounded-2xl bg-muted px-4 py-3 text-[12px] leading-relaxed text-muted-foreground">
           Jika ini catatan terbaru komponennya, sisa pakai komponen ikut dihitung ulang otomatis.
         </p>
-        <Btn variant="lime" full onClick={submit} disabled={saving || !record}>
+        <Btn variant="dark" full onClick={submit} disabled={saving || !record}>
           {saving ? 'Menyimpan…' : 'Simpan Perubahan'}
         </Btn>
       </div>

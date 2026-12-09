@@ -91,6 +91,9 @@ export function SearchOverlay({
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') onClose()
+            }}
             placeholder="Cari komponen, bengkel, riwayat…"
             className="w-full rounded-full bg-card py-2.5 pl-10 pr-4 text-sm text-foreground shadow-sm outline-none placeholder:text-muted-foreground"
           />
@@ -249,7 +252,7 @@ function RowButton({
   icon: React.ReactNode
   title: string
   subtitle: string
-  /** Aksen lime untuk hasil yang ditonjolkan */
+  /** Aksen biru untuk hasil yang ditonjolkan */
   accent?: boolean
 }) {
   return (
@@ -261,7 +264,7 @@ function RowButton({
       <span
         className={cn(
           'flex h-9 w-9 shrink-0 items-center justify-center rounded-full',
-          accent ? 'bg-lime text-on-lime' : 'bg-muted text-muted-foreground'
+          accent ? 'bg-primary text-white' : 'bg-muted text-muted-foreground'
         )}
       >
         {icon}
