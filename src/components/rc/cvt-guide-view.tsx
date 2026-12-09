@@ -162,7 +162,7 @@ function ScheduleTile({ icon, title, km, note }: { icon: string; title: string; 
 function StepRow({ index, text }: { index: number; text: string }) {
   return (
     <li className="flex items-start gap-3">
-      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-lime text-[11px] font-extrabold text-on-lime">
+      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-[11px] font-extrabold text-white">
         {index}
       </span>
       <span className="text-[13px] leading-snug text-foreground">{text}</span>
@@ -185,7 +185,7 @@ function InfoRow({
       <span
         className={cn(
           'flex h-7 w-7 shrink-0 items-center justify-center rounded-full',
-          tone === 'warn' ? 'bg-warn/15 text-warn' : 'bg-lime/15 text-foreground'
+          tone === 'warn' ? 'bg-warn/15 text-warn' : 'bg-primary/10 text-primary'
         )}
       >
         {icon}
@@ -266,7 +266,7 @@ function CvtLogCard({ log, onDelete }: { log: CvtLogDTO; onDelete: () => void })
   const meta = itemsOf(log.kind === 'tb' ? 'tb' : 'cvt').find((i) => i.key === log.item)
   return (
     <Card padded={false} className="flex items-center gap-3 p-4">
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lime/15 text-foreground">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
         <ComponentIcon icon={meta?.icon ?? 'cog'} size={18} />
       </span>
       <div className="min-w-0 flex-1">
@@ -394,7 +394,7 @@ function CvtLogSheet({
               className={cn(
                 'press inline-flex min-h-11 items-center justify-center gap-1.5 rounded-2xl border text-sm font-bold',
                 kind === t.key
-                  ? 'border-lime bg-lime text-on-lime'
+                  ? 'border-primary bg-primary text-white'
                   : 'border-input bg-card text-muted-foreground'
               )}
             >
@@ -415,7 +415,7 @@ function CvtLogSheet({
                 className={cn(
                   'press flex min-h-14 flex-col items-start justify-center gap-1 rounded-2xl border px-3 py-2 text-left',
                   item === i.key
-                    ? 'border-lime bg-lime/10'
+                    ? 'border-primary bg-primary/10'
                     : 'border-input bg-card hover:bg-muted/60'
                 )}
               >
@@ -435,7 +435,7 @@ function CvtLogSheet({
 
         {/* Info sinkronisasi komponen */}
         {activeItem && activeItem.syncs ? (
-          <p className="rounded-2xl bg-lime/10 px-4 py-3 text-[11px] font-semibold leading-snug text-foreground">
+          <p className="rounded-2xl bg-primary/10 px-4 py-3 text-[11px] font-semibold leading-snug text-foreground">
             ✓ Sisa pakai <span className="font-extrabold">{activeItem.syncs}</span> di halaman
             Perawatan akan otomatis direset mulai km ini.
           </p>
@@ -513,7 +513,7 @@ function CvtLogSheet({
           />
         </Field>
 
-        <Btn variant="lime" full onClick={submit} disabled={saving || kmNum <= 0 || overOdo}>
+        <Btn variant="dark" full onClick={submit} disabled={saving || kmNum <= 0 || overOdo}>
           {saving ? 'Menyimpan…' : 'Simpan Catatan'}
         </Btn>
       </div>
@@ -602,7 +602,7 @@ export function CvtGuideView({
             aria-pressed={tab === t.key}
             className={cn(
               'press flex min-h-10 items-center justify-center gap-1.5 rounded-full text-[13px] font-extrabold transition-colors',
-              tab === t.key ? 'bg-lime text-on-lime' : 'text-muted-foreground hover:text-foreground'
+              tab === t.key ? 'bg-primary text-white' : 'text-muted-foreground hover:text-foreground'
             )}
           >
             {t.icon}
@@ -613,14 +613,15 @@ export function CvtGuideView({
 
       {/* ---------- CTA: Mulai Catat Perawatan ---------- */}
       <motion.section {...fade} className="px-4" aria-label="Mulai catat perawatan">
-        <div className="rounded-[26px] bg-ink p-5 text-background shadow-[0_6px_20px_rgba(16,17,16,0.18)]">
-          <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-lime text-on-lime">
+        <div className="hero-gradient relative overflow-hidden rounded-[26px] p-5 text-white shadow-[0_16px_40px_-16px_rgba(11,44,177,0.5)]">
+          <span aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 opacity-40" />
+          <div className="relative flex items-center gap-3">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/15">
               <NotebookPen size={20} />
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-sm font-extrabold leading-tight">Mulai Catat Perawatan</p>
-              <p className="mt-0.5 text-[12px] font-semibold opacity-70">
+              <p className="mt-0.5 text-[12px] font-semibold text-white/70">
                 {tab === 'cvt'
                   ? 'Bersih rumah CVT, ganti roller, v-belt, oli gardan'
                   : 'Bersih throttle body, ganti filter udara'}
@@ -630,7 +631,7 @@ export function CvtGuideView({
               type="button"
               onClick={() => setLogOpen(true)}
               aria-label="Buka form catat perawatan"
-              className="press inline-flex min-h-10 items-center gap-1.5 rounded-full bg-lime px-4 text-[13px] font-extrabold text-on-lime"
+              className="press inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white px-4 text-[13px] font-extrabold text-[#0B1E3A]"
             >
               <Plus size={16} /> Catat
             </button>
@@ -682,19 +683,22 @@ export function CvtGuideView({
         <div className="mt-6 space-y-6 px-4">
           {/* Pengantar CVT */}
           <motion.section {...fade} aria-label="Tentang CVT">
-            <div className="rounded-[28px] bg-lime p-5 text-on-lime">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-on-lime/10">
-                  <Sparkles size={18} />
-                </span>
-                <p className="text-[15px] font-extrabold leading-tight">Apa itu CVT?</p>
+            <div className="hero-gradient relative overflow-hidden rounded-[28px] p-5 text-white">
+              <span aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 opacity-40" />
+              <div className="relative">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15">
+                    <Sparkles size={18} />
+                  </span>
+                  <p className="text-[15px] font-extrabold leading-tight">Apa itu CVT?</p>
+                </div>
+                <p className="mt-3 text-[13px] font-semibold leading-relaxed text-white/85">
+                  CVT (Continuously Variable Transmission) adalah jantung transmisi motor matic di
+                  badan tengah yang meneruskan tenaga mesin ke roda belakang lewat V-Belt dan roller.
+                  Bagian ini paling sering bekerja, jadi wajib dirawat rutin agar tarikan tetap
+                  halus dan tidak menyebabkan kerusakan mahal.
+                </p>
               </div>
-              <p className="mt-3 text-[13px] font-semibold leading-relaxed opacity-90">
-                CVT (Continuously Variable Transmission) adalah jantung transmisi motor matic di
-                badan tengah yang meneruskan tenaga mesin ke roda belakang lewat V-Belt dan roller.
-                Bagian ini paling sering bekerja, jadi wajib dirawat rutin agar tarikan tetap
-                halus dan tidak menyebabkan kerusakan mahal.
-              </p>
             </div>
           </motion.section>
 
@@ -771,18 +775,21 @@ export function CvtGuideView({
         <div className="mt-6 space-y-6 px-4">
           {/* Pengantar Throttle Body */}
           <motion.section {...fade} aria-label="Tentang Throttle Body">
-            <div className="rounded-[28px] bg-lime p-5 text-on-lime">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-on-lime/10">
-                  <Sparkles size={18} />
-                </span>
-                <p className="text-[15px] font-extrabold leading-tight">Apa itu Throttle Body?</p>
+            <div className="hero-gradient relative overflow-hidden rounded-[28px] p-5 text-white">
+              <span aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 opacity-40" />
+              <div className="relative">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15">
+                    <Sparkles size={18} />
+                  </span>
+                  <p className="text-[15px] font-extrabold leading-tight">Apa itu Throttle Body?</p>
+                </div>
+                <p className="mt-3 text-[13px] font-semibold leading-relaxed text-white/85">
+                  Throttle body adalah "gerbang udara" motor injeksi yang mengatur berapa banyak udara
+                  masuk ke ruang bakar sesuai putaran gas. Jika kotor tersumbat carbon, campuran
+                  bahan bakar jadi tidak pas: idle kacau, tarikan tersendat, dan bensin boros.
+                </p>
               </div>
-              <p className="mt-3 text-[13px] font-semibold leading-relaxed opacity-90">
-                Throttle body adalah "gerbang udara" motor injeksi yang mengatur berapa banyak udara
-                masuk ke ruang bakar sesuai putaran gas. Jika kotor tersumbat carbon, campuran
-                bahan bakar jadi tidak pas: idle kacau, tarikan tersendat, dan bensin boros.
-              </p>
             </div>
           </motion.section>
 
@@ -896,7 +903,7 @@ export function CvtGuideView({
       {/* CTA bengkel */}
       <motion.div {...fade} className="mt-6 px-4">
         <Card className="flex items-center gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-lime text-on-lime">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
             <MapPin size={20} />
           </span>
           <div className="min-w-0 flex-1">
@@ -909,7 +916,7 @@ export function CvtGuideView({
                 : 'Cari bengkel injeksi yang punya scanner kalibrasi'}
             </p>
           </div>
-          <IconBtn label="Temukan bengkel" tone="lime" onClick={onOpenBengkel}>
+          <IconBtn label="Temukan bengkel" tone="dark" onClick={onOpenBengkel}>
             <ChevronRight size={18} />
           </IconBtn>
         </Card>
